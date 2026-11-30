@@ -24,6 +24,7 @@ check((ROOT / "scripts/core/game_state.gd").is_file(), "core state script exists
 check((ROOT / "scripts/core/save_manager.gd").is_file(), "save manager script exists")
 check((ROOT / "scripts/gameplay/game_loop_manager.gd").is_file(), "integrated gameplay loop manager exists")
 check((ROOT / "scripts/world/weather_manager.gd").is_file(), "weather manager exists")
+main_script = (ROOT / "scripts/main.gd").read_text(encoding="utf-8")
 check("WeatherManager.new()" in main_script, "main scene instantiates weather manager")
 check('"weather_state": weather_manager.export_state()' in main_script, "profile snapshot includes weather state")
 check('weather_manager.import_state(saved_weather)' in main_script, "profile load restores weather state")
