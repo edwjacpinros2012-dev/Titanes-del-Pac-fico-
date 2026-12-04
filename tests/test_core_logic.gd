@@ -184,6 +184,36 @@ func _run_tests() -> void:
 	var restored_partial = GameStateScript.new()
 	_check(save_manager.load_game(restored_partial), "load accepts partial resource snapshots")
 	_check(restored_partial.resources.has("energy") and restored_partial.resources["energy"] == 0, "load restores default keys missing from snapshot")
+
+	var protected_state = GameStateScript.new()
+	protected_state.resources["metal"] = 77
+	protected_state.base_level = 6
+	protected_state.titan_level = 5
+	protected_state.unlocked_regions = ["safe_region"]
+	var malformed_regions_file := FileAccess.open(SaveManagerScript.SAVE_PATH, FileAccess.WRITE)
+	if malformed_regions_file:
+		malformed_regions_file.store_string(JSON.stringify({
+			"version": 1,
+			"resources": {"metal": 2},
+			"base_level": 2,
+			"titan_level": 3,
+			"unlocked_regions": "not_an_array"
+		}))
+		malformed_regions_file.close()
+	_check(not save_manager.load_game(protected_state), "load rejects malformed region collection")
+	_check(protected_state.resources["metal"] == 77 and protected_state.base_level == 6 and protected_state.titan_level == 5 and protected_state.unlocked_regions == ["safe_region"], "invalid save leaves all live game state unchanged")
+	var fractional_resource_file := FileAccess.open(SaveManagerScript.SAVE_PATH, FileAccess.WRITE)
+	if fractional_resource_file:
+		fractional_resource_file.store_string(JSON.stringify({
+			"version": 1,
+			"resources": {"metal": 2.5},
+			"base_level": 2,
+			"titan_level": 3,
+			"unlocked_regions": ["safe_region"]
+		}))
+		fractional_resource_file.close()
+	_check(not save_manager.load_game(protected_state), "load rejects fractional resource quantities")
+	_check(protected_state.resources["metal"] == 77, "fractional resource snapshot cannot partially overwrite inventory")
 	state.free()
 	loaded_state.free()
 	state_after_profile_save.free()
