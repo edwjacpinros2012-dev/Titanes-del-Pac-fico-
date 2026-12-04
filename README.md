@@ -107,6 +107,7 @@ Documentación:
 - `docs/NIVELACION_UNIFORME_DE_SISTEMAS.md` — estándar común G0–G7 para nivelar todos los sistemas con pruebas y criterios de finalización.
 - `docs/INVESTIGACION_DISENO_JUEGOS_Y_ARQUITECTURA_2026-11-24.md` — investigación de referencias de diseño, diagnóstico de la versión web, arquitectura objetivo y prioridades P0–P2.
 - `docs/RESEARCH_WEEKLY_2026-11-27.md` — informe semanal con nuevas referencias, comparación de sistemas, prioridades, dependencias, criterios de aceptación y cambios de clima/guardado.
+- `docs/RESEARCH_WEEKLY_2026-12-04.md` — investigación semanal, auditoría de brechas y corrección propuesta para validar snapshots antes de aplicarlos.
 
 ## Exportar e instalar
 
