@@ -40,7 +40,7 @@ func load_game(state: GameState) -> bool:
 	for resource_id in loaded_resources:
 		var resource_key := str(resource_id).strip_edges()
 		var raw_amount: Variant = loaded_resources[resource_id]
-		if resource_key.is_empty() or typeof(raw_amount) != TYPE_INT or int(raw_amount) < 0:
+		if resource_key.is_empty() or typeof(raw_amount) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(raw_amount)) or float(raw_amount) < 0.0 or not is_equal_approx(float(raw_amount), roundf(float(raw_amount))):
 			load_completed.emit(false)
 			return false
 		merged_resources[resource_key] = int(raw_amount)
@@ -62,7 +62,7 @@ func load_game(state: GameState) -> bool:
 
 	var loaded_base_level: Variant = parsed.get("base_level", 1)
 	var loaded_titan_level: Variant = parsed.get("titan_level", 1)
-	if typeof(loaded_base_level) != TYPE_INT or typeof(loaded_titan_level) != TYPE_INT:
+	if typeof(loaded_base_level) not in [TYPE_INT, TYPE_FLOAT] or typeof(loaded_titan_level) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(loaded_base_level)) or not is_finite(float(loaded_titan_level)) or not is_equal_approx(float(loaded_base_level), roundf(float(loaded_base_level))) or not is_equal_approx(float(loaded_titan_level), roundf(float(loaded_titan_level))):
 		load_completed.emit(false)
 		return false
 
