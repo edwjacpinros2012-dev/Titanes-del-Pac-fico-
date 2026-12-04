@@ -30,32 +30,47 @@ func load_game(state: GameState) -> bool:
 	if parsed.is_empty() or int(parsed.get("version", 0)) != 1:
 		load_completed.emit(false)
 		return false
+
+	# Validate the complete snapshot before mutating live state.
 	var loaded_resources: Variant = parsed.get("resources", {})
 	if typeof(loaded_resources) != TYPE_DICTIONARY:
 		load_completed.emit(false)
 		return false
-	for resource_id in loaded_resources:
-		var amount := int(loaded_resources[resource_id])
-		if amount < 0:
-			load_completed.emit(false)
-			return false
 	var merged_resources: Dictionary = state.resources.duplicate(true)
 	for resource_id in loaded_resources:
-		merged_resources[str(resource_id)] = int(loaded_resources[resource_id])
-	state.resources = merged_resources
-	state.base_level = maxi(1, int(parsed.get("base_level", 1)))
-	state.titan_level = maxi(1, int(parsed.get("titan_level", 1)))
+		var resource_key := str(resource_id).strip_edges()
+		var raw_amount: Variant = loaded_resources[resource_id]
+		if resource_key.is_empty() or typeof(raw_amount) != TYPE_INT or int(raw_amount) < 0:
+			load_completed.emit(false)
+			return false
+		merged_resources[resource_key] = int(raw_amount)
+
 	var loaded_regions: Variant = parsed.get("unlocked_regions", ["aurora_coast"])
 	if typeof(loaded_regions) != TYPE_ARRAY:
 		load_completed.emit(false)
 		return false
-	state.unlocked_regions.clear()
+	var normalized_regions: Array[String] = []
 	for region_value in loaded_regions:
-		var region_id := str(region_value).strip_edges()
-		if not region_id.is_empty() and region_id not in state.unlocked_regions:
-			state.unlocked_regions.append(region_id)
-	if state.unlocked_regions.is_empty():
-		state.unlocked_regions.append("aurora_coast")
+		if typeof(region_value) != TYPE_STRING:
+			load_completed.emit(false)
+			return false
+		var region_id := region_value.strip_edges()
+		if not region_id.is_empty() and region_id not in normalized_regions:
+			normalized_regions.append(region_id)
+	if normalized_regions.is_empty():
+		normalized_regions.append("aurora_coast")
+
+	var loaded_base_level: Variant = parsed.get("base_level", 1)
+	var loaded_titan_level: Variant = parsed.get("titan_level", 1)
+	if typeof(loaded_base_level) != TYPE_INT or typeof(loaded_titan_level) != TYPE_INT:
+		load_completed.emit(false)
+		return false
+
+	# Apply only after every field has passed validation.
+	state.resources = merged_resources
+	state.base_level = maxi(1, loaded_base_level)
+	state.titan_level = maxi(1, loaded_titan_level)
+	state.unlocked_regions = normalized_regions
 	state.resources_changed.emit()
 	state.progression_changed.emit()
 	load_completed.emit(true)
