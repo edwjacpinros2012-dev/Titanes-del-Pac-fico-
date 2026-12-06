@@ -54,7 +54,7 @@ func load_game(state: GameState) -> bool:
 		if typeof(region_value) != TYPE_STRING:
 			load_completed.emit(false)
 			return false
-		var region_id := region_value.strip_edges()
+		var region_id: String = region_value.strip_edges()
 		if not region_id.is_empty() and region_id not in normalized_regions:
 			normalized_regions.append(region_id)
 	if normalized_regions.is_empty():
