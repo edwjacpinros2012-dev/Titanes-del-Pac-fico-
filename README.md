@@ -25,6 +25,7 @@ Juego 3D de exploración, supervivencia, recolección, fabricación, construcci�
 - Base de datos adicional para guardado en nube, vinculación de identidad Google Play Games y progreso regional, con escrituras reservadas al servidor.
 
 ## Combate de campo jugable
+- Esta función constituye el combat vertical slice jugable integrado a la escena principal.
 - Al desplegarse, aparece una operación local con tres Kaijus hostiles que detectan al Titán, lo persiguen y atacan con una breve señal de preparación.
 - **Espacio:** golpe frontal. **Clic derecho o F:** pulso de área con coste de energía y enfriamiento. **Mayús:** bloquear y reducir el daño recibido.
 - El HUD de combate muestra integridad, energía, objetivo y controles; al neutralizar los tres enemigos se entregan materiales y se guarda el progreso con el `SaveSystem` existente.
