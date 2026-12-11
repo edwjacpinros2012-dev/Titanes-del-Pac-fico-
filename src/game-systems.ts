@@ -117,6 +117,7 @@ export class TitanesSystems {
 
   setJaeger(id: JaegerId) {
     const required: Record<JaegerId, number> = { gipsy: 0, striker: 2, cherno: 4 };
+    if (!Object.hasOwn(required, id)) return false;
     if (consecutiveMissionCount(this.data.completedMissions) < required[id]) return false;
     this.data.selectedJaeger = id;
     this.save();
@@ -232,18 +233,27 @@ export class TitanesSystems {
   }
 
   rescueCivilians(count: number) {
-    if (!Number.isSafeInteger(count) || count < 0) return { ok: false, rescued: 0, total: this.data.civiliansRescued };
+    if (!Number.isSafeInteger(count) || count < 0) {
+      return { ok: false, rescued: 0, total: this.data.civiliansRescued };
+    }
     const reward = { alloy: count * 8, energy: count * 4 };
-    if (!isValidResourceMap(reward)) return { ok: false, rescued: 0, total: this.data.civiliansRescued };
+    const xpReward = count * 5;
+    if (!Number.isSafeInteger(xpReward) || !isValidResourceMap(reward)) {
+      return { ok: false, rescued: 0, total: this.data.civiliansRescued };
+    }
+    // Apply the resource transaction before changing progression counters.
+    if (!this.transact({}, reward)) {
+      return { ok: false, rescued: 0, total: this.data.civiliansRescued };
+    }
     this.data.civiliansRescued += count;
-    this.data.xp += count * 5;
-    this.transact({}, reward);
+    this.data.xp += xpReward;
     this.save();
     return { ok: true, rescued: count, total: this.data.civiliansRescued };
   }
 
   completeMission(missionId: number) {
-    if (missionId !== this.data.unlockedMissions || this.data.completedMissions.includes(missionId)) {
+    if (!Number.isInteger(missionId) || missionId < 1 || missionId > 12 ||
+        missionId !== this.data.unlockedMissions || this.data.completedMissions.includes(missionId)) {
       return { ok: false, reward: { alloy: 0, energy: 0, intel: 0, xp: 0 }, unlocks: [] as string[] };
     }
     const reward = getMissionReward(missionId);
@@ -260,8 +270,23 @@ export class TitanesSystems {
   }
 
   missionStatus(id: number) {
+    if (!Number.isInteger(id) || id < 1 || id > 12) {
+      return {
+        unlocked: false,
+        completed: false,
+        current: false,
+        reward: getMissionReward(id),
+        unlocks: [] as string[]
+      };
+    }
     const completed = this.data.completedMissions.includes(id);
-    return { unlocked: id <= this.data.unlockedMissions, completed, current: id === this.data.unlockedMissions && !completed, reward: getMissionReward(id), unlocks: getMissionMilestones(id) };
+    return {
+      unlocked: id <= this.data.unlockedMissions,
+      completed,
+      current: id === this.data.unlockedMissions && !completed,
+      reward: getMissionReward(id),
+      unlocks: getMissionMilestones(id)
+    };
   }
 
   campaignProgress() {
