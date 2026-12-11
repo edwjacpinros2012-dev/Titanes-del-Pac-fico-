@@ -4,6 +4,8 @@ import './style.css';
 import { TitanesSystems, JAEGERS } from './game-systems';
 import type { JaegerId } from './game-systems';
 import { mountGamePanels } from './game-panels';
+import { buildArticulatedJaeger, buildArticulatedKaiju } from './articulated-models';
+import type { ArticulatedMech, ArticulatedKaiju } from './articulated-models';
 import './game-panels.css';
 
 class TitanesScene extends Phaser.Scene {
@@ -12,6 +14,8 @@ class TitanesScene extends Phaser.Scene {
   private renderer3d!: THREE.WebGLRenderer;
   private titan!: THREE.Group;
   private kaiju!: THREE.Group;
+  private activeMech: ArticulatedMech | null = null;
+  private activeKaiju: ArticulatedKaiju | null = null;
   private keys!: Record<string, Phaser.Input.Keyboard.Key>;
   private hp = 100;
   private energy = 100;
@@ -99,18 +103,18 @@ class TitanesScene extends Phaser.Scene {
 
   private applySelectedJaeger(id: JaegerId) {
     const stats = JAEGERS[id];
-    this.hp = stats.armor; this.energy = stats.power;
+    this.hp = stats.armor;
+    this.energy = stats.power;
     this.attackPower = Math.max(12, Math.round(stats.power / 4));
     this.moveSpeed = 3.2 + stats.agility / 30;
-    if (this.titan) {
-      const colors: Record<JaegerId,number> = { gipsy:0x167c9c, striker:0xc2b044, cherno:0x485c63 };
-      this.titan.traverse(obj => {
-        if ((obj as THREE.Mesh).isMesh) {
-          const mesh=obj as THREE.Mesh;
-          const material=mesh.material as THREE.MeshStandardMaterial;
-          if (material.color) material.color.setHex(colors[id]);
-        }
-      });
+
+    if (this.world && this.titan) {
+      const position = this.titan.position.clone();
+      this.world.remove(this.titan);
+      this.activeMech = buildArticulatedJaeger(id);
+      this.titan = this.activeMech.root;
+      this.titan.position.copy(position);
+      this.world.add(this.titan);
     }
   }
   private material(color: number, metalness = 0.5) {
@@ -184,31 +188,16 @@ class TitanesScene extends Phaser.Scene {
       group.scale.set(size,Math.max(0.65,0.72+level*0.22),size);
     }
   }
-  private buildMech(color: number) {
-    const g = new THREE.Group();
-    this.box(g,[1.8,2.1,1],[0,2.8,0],color);
-    this.box(g,[1.1,0.8,0.9],[0,4.25,0],0xc3d8df);
-    this.box(g,[0.55,0.18,0.12],[0,4.3,0.48],0x37e7ff);
-    for (const x of [-1.25,1.25]) {
-      this.box(g,[0.75,1.9,0.8],[x,2.9,0],color);
-      this.box(g,[0.7,1.6,0.75],[x*0.72,0.9,0],0x263f55);
-      this.box(g,[0.65,0.45,0.7],[x*0.72,0.22,0.05],0x111e2c);
-    }
-    this.box(g,[0.55,1.5,0.65],[-0.25,1.5,0.1],0x263f55);
-    this.box(g,[0.55,1.5,0.65],[0.35,1.5,0.1],0x263f55);
-    return g;
+  private buildMech(_color: number) {
+    this.activeMech = buildArticulatedJaeger('gipsy');
+    return this.activeMech.root;
   }
   private buildKaiju() {
-    const g = new THREE.Group();
-    this.box(g,[2.8,2.5,1.7],[0,2.7,0],0x6b9b78);
-    this.box(g,[1.7,1.3,1.4],[0,4.35,0.1],0x47745f);
-    this.box(g,[0.18,0.18,0.12],[-0.45,4.45,0.78],0xff553e);
-    this.box(g,[0.18,0.18,0.12],[0.45,4.45,0.78],0xff553e);
-    for (const x of [-1.7,1.7]) {
-      this.box(g,[0.75,2.4,0.8],[x,2.8,0],0x47745f);
-      this.box(g,[0.65,1.8,0.7],[x*0.7,0.9,0],0x355748);
-    }
-    return g;
+    this.activeKaiju = buildArticulatedKaiju(
+      { id: 'kaiju-guardian', color: 0x6b9b78, accent: 0xff553e },
+      'armored'
+    );
+    return this.activeKaiju.root;
   }
   private buildCoastalCity() {
     // Coastal skyline and evacuation corridor to give the combat zone a readable cinematic scale.
@@ -311,6 +300,8 @@ class TitanesScene extends Phaser.Scene {
   update(_time:number,delta:number) {
     const dt=Math.min(delta/1000,0.04);
     this.attackCooldown=Math.max(0,this.attackCooldown-dt);
+    this.activeMech?.mixer?.update(dt);
+    this.activeKaiju?.mixer?.update(dt);
     const x=(this.keys.A.isDown||this.keys.LEFT.isDown?-1:0)+(this.keys.D.isDown||this.keys.RIGHT.isDown?1:0)+this.moveX;
     const z=(this.keys.W.isDown||this.keys.UP.isDown?-1:0)+(this.keys.S.isDown||this.keys.DOWN.isDown?1:0)+this.moveZ;
     this.titan.position.x+=x*dt*this.moveSpeed; this.titan.position.z+=z*dt*this.moveSpeed;
