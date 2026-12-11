@@ -1,5 +1,13 @@
 export type ResourceKey = 'alloy' | 'energy' | 'intel';
 export type JaegerId = 'gipsy' | 'striker' | 'cherno';
+
+/** Minimal render data required to build a procedural Kaiju. */
+export interface KaijuSpec {
+  id: string;
+  color: THREE.ColorRepresentation;
+  accent: THREE.ColorRepresentation;
+}
+
 export interface TitanesSave {
   version: 1;
   resources: Record<ResourceKey, number>;
