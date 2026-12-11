@@ -4,8 +4,8 @@ export type JaegerId = 'gipsy' | 'striker' | 'cherno';
 /** Minimal render data required to build a procedural Kaiju. */
 export interface KaijuSpec {
   id: string;
-  color: THREE.ColorRepresentation;
-  accent: THREE.ColorRepresentation;
+  color: number | string;
+  accent: number | string;
 }
 
 export interface TitanesSave {
