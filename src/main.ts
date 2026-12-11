@@ -15,6 +15,7 @@ class TitanesScene extends Phaser.Scene {
   private titan!: THREE.Group;
   private kaiju!: THREE.Group;
   private activeMech: ArticulatedMech | null = null;
+  private activeJaegerId: JaegerId = 'gipsy';
   private activeKaiju: ArticulatedKaiju | null = null;
   private keys!: Record<string, Phaser.Input.Keyboard.Key>;
   private hp = 100;
@@ -108,10 +109,11 @@ class TitanesScene extends Phaser.Scene {
     this.attackPower = Math.max(12, Math.round(stats.power / 4));
     this.moveSpeed = 3.2 + stats.agility / 30;
 
-    if (this.world && this.titan) {
+    if (this.world && this.titan && id !== this.activeJaegerId) {
       const position = this.titan.position.clone();
       this.world.remove(this.titan);
       this.activeMech = buildArticulatedJaeger(id);
+      this.activeJaegerId = id;
       this.titan = this.activeMech.root;
       this.titan.position.copy(position);
       this.world.add(this.titan);
