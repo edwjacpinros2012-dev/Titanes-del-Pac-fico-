@@ -102,7 +102,6 @@ def add_box(
         modifier = obj.modifiers.new(name="Edge_Rounding", type="BEVEL")
         modifier.width = bevel
         modifier.segments = 3
-        modifier.affect = "EDGES" if hasattr(modifier, "affect") else None
         bpy.context.view_layer.objects.active = obj
         bpy.ops.object.modifier_apply(modifier=modifier.name)
     return finish_mesh(obj, name, mat)
@@ -146,7 +145,7 @@ def add_cylinder(
     return finish_mesh(obj, name, mat)
 
 
-def rig_bones(kaiju: bool = False) -> Dict[str, Tuple[Tuple[float, float, float], Tuple[float, float, float], Optional[str]]]:
+def rig_bones(kaiju: bool = False, scale: float = 1.0) -> Dict[str, Tuple[Tuple[float, float, float], Tuple[float, float, float], Optional[str]]]:
     bones = {
         "Root": ((0, 0.1, 0), (0, 0.55, 0), None),
         "Pelvis": ((0, 2.05, 0), (0, 2.55, 0), "Root"),
@@ -167,10 +166,12 @@ def rig_bones(kaiju: bool = False) -> Dict[str, Tuple[Tuple[float, float, float]
         bones["Tail.1"] = ((0, 2.8, -1.0), (0, 2.65, -2.0), "Pelvis")
         bones["Tail.2"] = ((0, 2.65, -2.0), (0, 2.45, -3.0), "Tail.1")
         bones["Tail.3"] = ((0, 2.45, -3.0), (0, 2.25, -3.85), "Tail.2")
+    if scale != 1.0:
+        bones = {name: (tuple(v * scale for v in head), tuple(v * scale for v in tail), parent) for name, (head, tail, parent) in bones.items()}
     return bones
 
 
-def create_armature(name: str, kaiju: bool = False) -> bpy.types.Object:
+def create_armature(name: str, kaiju: bool = False, scale: float = 1.0) -> bpy.types.Object:
     arm_data = bpy.data.armatures.new(name + "_Skeleton")
     arm_obj = bpy.data.objects.new(name + "_Rig", arm_data)
     bpy.context.collection.objects.link(arm_obj)
@@ -179,7 +180,7 @@ def create_armature(name: str, kaiju: bool = False) -> bpy.types.Object:
     bpy.ops.object.mode_set(mode="EDIT")
     edit_bones = arm_data.edit_bones
     created = {}
-    for bone_name, (head, tail, parent_name) in rig_bones(kaiju).items():
+    for bone_name, (head, tail, parent_name) in rig_bones(kaiju, scale).items():
         bone = edit_bones.new(bone_name)
         bone.head = Vector(head)
         bone.tail = Vector(tail)
@@ -326,7 +327,7 @@ def make_kaiju(kaiju_id: str, role: str, tier: str) -> bpy.types.Object:
     plate = make_pbr_material(kaiju_id + "_Carapace", (0.055, 0.105, 0.13), 0.32, 0.26)
     bio = make_pbr_material(kaiju_id + "_Bioluminescence", (0.04, 0.48, 0.62), 0.05, 0.16, (0.04, 0.72, 0.92), 3.2)
     accent = make_pbr_material(kaiju_id + "_Threat_Markings", (0.48, 0.20, 0.08), 0.08, 0.4)
-    arm = create_armature(kaiju_id, kaiju=True)
+    arm = create_armature(kaiju_id, kaiju=True, scale=scale)
     parts: List[Tuple[bpy.types.Object, str]] = []
 
     torso_width = 2.65 if role in ("armored", "siege") else (1.95 if role in ("swift", "stalker") else 2.3)
