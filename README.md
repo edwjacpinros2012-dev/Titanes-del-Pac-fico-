@@ -88,7 +88,7 @@ Consulta docs/DEVELOPMENT_PROCESS.md para el pipeline, gates de QA, pruebas mín
 Se añadió `.github/workflows/godot-validation.yml` para que GitHub Actions intente importar el proyecto y ejecutar brevemente la escena con Godot 4.3 en cada cambio. El estado real de la ejecución debe comprobarse en Actions.
 
 ## Estado real
-El combate de campo añadido es un vertical slice provisional integrado a la escena principal; usa geometría básica. No se verificó aquí su ejecución en Godot ni se probaron exportaciones en dispositivos. Modelos, rig y animaciones finales, biomas completos, IA avanzada, multijugador y exportación Android/Web requieren trabajo y validación adicional.
+El combate de campo integrado es un playable combat vertical slice provisional conectado a la escena principal; usa geometría básica. No se verificó aquí su ejecución en Godot ni se probaron exportaciones en dispositivos. Modelos, rig y animaciones finales, biomas completos, IA avanzada, multijugador y exportación Android/Web requieren trabajo y validación adicional.
 
 ## Publicación
 Google Play requiere una cuenta de desarrollador y revisión de la aplicación. El creador menor de 18 años necesita que un padre, madre o tutor adulto gestione la cuenta y los acuerdos. La publicación y el cumplimiento de políticas deben verificarse antes de distribuir el juego.

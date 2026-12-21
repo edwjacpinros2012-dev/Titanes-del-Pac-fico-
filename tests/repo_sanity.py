@@ -45,7 +45,11 @@ check((ROOT / "docs").is_dir(), "docs directory exists")
 
 # Parse all project JSON data to catch malformed content early.
 import json
-json_files = sorted(ROOT.rglob("*.json"))
+json_files = sorted(
+    path
+    for path in ROOT.rglob("*.json")
+    if not any(part in {".git", "node_modules", "dist"} for part in path.parts)
+)
 json_errors = []
 for json_path in json_files:
     try:
