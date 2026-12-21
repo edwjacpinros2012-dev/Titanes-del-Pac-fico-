@@ -1,0 +1,97 @@
+{
+  "entities": {
+    "UserPrivateProfile": {
+      "title": "UserPrivateProfile",
+      "description": "Private authenticated player account record isolating PII such as email.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "role": { "type": "string", "enum": ["player"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "UserPublicCard": {
+      "title": "UserPublicCard",
+      "description": "Public non-PII pilot card visible to other authenticated players.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "callsign": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "baseLevel": { "type": "integer" },
+        "totalKills": { "type": "integer" },
+        "allianceTag": { "type": "string", "maxLength": 8 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "callsign", "baseLevel", "totalKills", "updatedAt"]
+    },
+    "PlayerBaseLayout": {
+      "title": "PlayerBaseLayout",
+      "description": "Saved Transformers: Earth Wars style 3D base construction layout owned by a single player.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "items": { "type": "array", "description": "Bounded array (<= 60) of placed 3D structure objects." },
+        "baseLevel": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "items", "baseLevel", "updatedAt"]
+    },
+    "PlayerCloudSave": {
+      "title": "PlayerCloudSave",
+      "description": "Compact cloud backup of player progression and resources.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "selectedJaeger": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "completedMissions": { "type": "integer" },
+        "baseLevel": { "type": "integer" },
+        "alloy": { "type": "integer" },
+        "energy": { "type": "integer" },
+        "credits": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "selectedJaeger", "completedMissions", "baseLevel", "alloy", "energy", "credits", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Real-time multi-channel player message.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "authorTag": { "type": "string", "maxLength": 16 },
+        "channel": { "type": "string", "enum": ["global", "alliance", "titan"] },
+        "text": { "type": "string", "minLength": 1, "maxLength": 280 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "authorName", "channel", "text", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/private/profile": {
+      "schema": { "$ref": "#/entities/UserPrivateProfile" },
+      "description": "Isolated private account PII readable and writable strictly by the owner."
+    },
+    "/users/{userId}/public/card": {
+      "schema": { "$ref": "#/entities/UserPublicCard" },
+      "description": "Public pilot summary with zero email or private data."
+    },
+    "/users/{userId}/base/layout": {
+      "schema": { "$ref": "#/entities/PlayerBaseLayout" },
+      "description": "Player-built Earth Wars 3D base layout synced across devices."
+    },
+    "/users/{userId}/saves/main": {
+      "schema": { "$ref": "#/entities/PlayerCloudSave" },
+      "description": "Compact player cloud save record."
+    },
+    "/chat_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Shared real-time chat messages partitioned by channel (global, alliance, titan)."
+    }
+  }
+}

@@ -1,0 +1,203 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 1: Global default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core helper primitives
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isVerifiedOwner(userId) {
+      return isVerified() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerified() && request.auth.token.email == 'edwjacpinros2012@gmail.com';
+    }
+
+    function isValidChannel(ch) {
+      return ch is string && ch in ['global', 'alliance', 'titan'];
+    }
+
+    function isValidBaseItem(item) {
+      return item is map
+        && item.keys().hasAll(['id', 'kind', 'gx', 'gz', 'level', 'rotSteps'])
+        && item.keys().hasOnly(['id', 'kind', 'gx', 'gz', 'level', 'rotSteps'])
+        && item.id is string && item.id.size() > 0 && item.id.size() <= 48
+        && item.kind is string && item.kind in [
+          'hq_node',
+          'extractor_alloy',
+          'reactor_energy',
+          'turret_laser',
+          'turret_missile',
+          'wall_block',
+          'shield_gen',
+          'repair_bay'
+        ]
+        && item.gx is int && item.gx >= -12 && item.gx <= 12
+        && item.gz is int && item.gz >= -8 && item.gz <= 12
+        && item.level is int && item.level >= 1 && item.level <= 20
+        && item.rotSteps is int && item.rotSteps >= 0 && item.rotSteps <= 3;
+    }
+
+    // Schema validators aligned with firebase-blueprint.json
+    function isValidUserPrivateProfile(userId) {
+      let data = incoming();
+      return data.keys().hasAll(['uid', 'email', 'displayName', 'role', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'displayName', 'photoURL', 'role', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid == userId
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 200
+        && data.email == request.auth.token.email
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80
+        && (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 500))
+        && data.role == 'player'
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUserPublicCard(userId) {
+      let data = incoming();
+      return data.keys().hasAll(['uid', 'callsign', 'baseLevel', 'totalKills', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'callsign', 'baseLevel', 'totalKills', 'allianceTag', 'updatedAt'])
+        && data.uid is string && data.uid == userId
+        && data.callsign is string && data.callsign.size() >= 1 && data.callsign.size() <= 40
+        && data.baseLevel is int && data.baseLevel >= 1 && data.baseLevel <= 999
+        && data.totalKills is int && data.totalKills >= 0 && data.totalKills <= 1000000
+        && (!('allianceTag' in data) || (data.allianceTag is string && data.allianceTag.size() <= 8))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPlayerBaseLayout(userId) {
+      let data = incoming();
+      return data.keys().hasAll(['uid', 'items', 'baseLevel', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'items', 'baseLevel', 'updatedAt'])
+        && data.uid is string && data.uid == userId
+        && data.items is list && data.items.size() <= 60
+        && (data.items.size() == 0 || isValidBaseItem(data.items[0]))
+        && data.baseLevel is int && data.baseLevel >= 1 && data.baseLevel <= 999
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPlayerCloudSave(userId) {
+      let data = incoming();
+      return data.keys().hasAll(['uid', 'selectedJaeger', 'completedMissions', 'baseLevel', 'alloy', 'energy', 'credits', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'selectedJaeger', 'completedMissions', 'baseLevel', 'alloy', 'energy', 'credits', 'updatedAt'])
+        && data.uid is string && data.uid == userId
+        && data.selectedJaeger is string && data.selectedJaeger.size() >= 1 && data.selectedJaeger.size() <= 40
+        && data.completedMissions is int && data.completedMissions >= 0 && data.completedMissions <= 100000
+        && data.baseLevel is int && data.baseLevel >= 1 && data.baseLevel <= 999
+        && data.alloy is int && data.alloy >= 0 && data.alloy <= 100000000
+        && data.energy is int && data.energy >= 0 && data.energy <= 100000000
+        && data.credits is int && data.credits >= 0 && data.credits <= 100000000
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidChatMessage() {
+      let data = incoming();
+      return data.keys().hasAll(['uid', 'authorName', 'channel', 'text', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'authorName', 'authorTag', 'channel', 'text', 'createdAt'])
+        && data.uid is string && data.uid == request.auth.uid
+        && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 60
+        && (!('authorTag' in data) || (data.authorTag is string && data.authorTag.size() <= 16))
+        && isValidChannel(data.channel)
+        && data.text is string && data.text.size() >= 1 && data.text.size() <= 280
+        && data.createdAt is timestamp;
+    }
+
+    // Isolated Private Profile (strictly owner or admin)
+    match /users/{userId}/private/profile {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && isVerifiedOwner(userId)
+        && isValidUserPrivateProfile(userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isVerifiedOwner(userId)
+        && isValidUserPrivateProfile(userId)
+        && incoming().uid == existing().uid
+        && incoming().role == existing().role
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time;
+      allow delete: if isValidId(userId) && (isVerifiedOwner(userId) || isAdmin());
+    }
+
+    // Public non-PII pilot card
+    match /users/{userId}/public/card {
+      allow get: if isValidId(userId) && isSignedIn();
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && isVerifiedOwner(userId)
+        && isValidUserPublicCard(userId)
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isVerifiedOwner(userId)
+        && isValidUserPublicCard(userId)
+        && incoming().uid == existing().uid
+        && incoming().updatedAt == request.time;
+      allow delete: if isValidId(userId) && (isVerifiedOwner(userId) || isAdmin());
+    }
+
+    // Earth Wars 3D base layout (strictly owner or admin)
+    match /users/{userId}/base/layout {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if false;
+      allow create, update: if isValidId(userId)
+        && isVerifiedOwner(userId)
+        && isValidPlayerBaseLayout(userId)
+        && incoming().updatedAt == request.time;
+      allow delete: if isValidId(userId) && (isVerifiedOwner(userId) || isAdmin());
+    }
+
+    // Player compact cloud save (strictly owner or admin)
+    match /users/{userId}/saves/main {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if false;
+      allow create, update: if isValidId(userId)
+        && isVerifiedOwner(userId)
+        && isValidPlayerCloudSave(userId)
+        && incoming().updatedAt == request.time;
+      allow delete: if isValidId(userId) && (isVerifiedOwner(userId) || isAdmin());
+    }
+
+    // Real-time multi-channel chat (immutable messages, strict channel scoping)
+    match /chat_messages/{messageId} {
+      allow get: if isValidId(messageId) && isSignedIn() && isValidChannel(existing().channel);
+      allow list: if isSignedIn() && resource.data.channel in ['global', 'alliance', 'titan'];
+      allow create: if isValidId(messageId)
+        && isVerified()
+        && isValidChatMessage()
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(messageId) && (
+        (isVerified() && existing().uid == request.auth.uid) || isAdmin()
+      );
+    }
+  }
+}

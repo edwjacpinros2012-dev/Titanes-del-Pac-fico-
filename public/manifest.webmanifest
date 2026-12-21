@@ -1,0 +1,40 @@
+{
+  "id": "./",
+  "name": "Titanes del Abismo",
+  "short_name": "Titanes",
+  "description": "Titanes del Abismo — Juego 3D de defensa costera con Jaegers articulados, Kaijus y Shatterdome interactivo.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#050d15",
+  "theme_color": "#07111d",
+  "lang": "es",
+  "categories": ["games", "action", "strategy"],
+  "icons": [
+    {
+      "src": "./pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

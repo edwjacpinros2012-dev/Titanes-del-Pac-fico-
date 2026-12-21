@@ -1,3 +1,19 @@
 @import './menu-theme.css';
 
-*{box-sizing:border-box}html,body,#game-root{margin:0;width:100%;height:100%;overflow:hidden;background:#071522;font-family:Arial,sans-serif}#game-root{position:relative}#world3d{position:absolute;inset:0;width:100%;height:100%;display:block}canvas:not(#world3d){position:absolute;inset:0;z-index:2;touch-action:none}body:after{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(2,10,18,.55),transparent 25%,transparent 75%,rgba(2,10,18,.45));z-index:1}
+:root{
+  --sat:env(safe-area-inset-top,0px);
+  --sar:env(safe-area-inset-right,0px);
+  --sab:env(safe-area-inset-bottom,0px);
+  --sal:env(safe-area-inset-left,0px);
+  --kb-offset:0px;
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body,#game-root{margin:0;width:100%;height:100%;height:100dvh;overflow:hidden;overflow-x:hidden;overscroll-behavior:none;background:#050d15;font-family:Rajdhani,Arial,sans-serif}
+#game-root{position:relative}
+#world3d{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;touch-action:none}
+canvas:not(#world3d){position:absolute;inset:0;z-index:2;pointer-events:none}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 45%,transparent 52%,rgba(2,8,15,.48) 100%);z-index:1}
+
+/* Prevent accidental zoom on focus in Android WebView and iOS Safari */
+input,textarea,select{font-size:16px!important;max-width:100%}

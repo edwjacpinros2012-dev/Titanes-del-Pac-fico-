@@ -1,0 +1,8 @@
+{
+  "name": "Titanes del Abismo",
+  "description": "Juego 3D de defensa costera en Three.js y Phaser 3 con Jaegers articulados, Kaijus, Shatterdome interactivo, forja 3D modular y TITAN CORE director autónomo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

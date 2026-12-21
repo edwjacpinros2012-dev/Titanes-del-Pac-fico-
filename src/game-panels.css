@@ -1,56 +1,474 @@
 #titan-panels{position:fixed;inset:0;z-index:30;pointer-events:none;color:#e7f7ff;font-family:Rajdhani,sans-serif}
 #titan-panels button{cursor:pointer;border:1px solid #39718a;background:#102c3b;color:#dffaff;padding:10px 13px;font:700 12px Rajdhani;letter-spacing:.08em}
-.tp-nav{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:7px;pointer-events:auto;flex-wrap:wrap;justify-content:center;width:min(95%,720px)}
-.tp-nav button{background:#071a26e8!important;border-color:#326174!important;box-shadow:0 6px 22px #0005}
-.tp-nav button:hover{background:#16465b!important;border-color:#62e8ff!important}
-.tp-window{display:none;pointer-events:auto;position:absolute;inset:6% 5%;background:linear-gradient(145deg,#061522f7,#081d2bf7);border:1px solid #39819b;box-shadow:0 20px 90px #000a;overflow:auto;padding:clamp(16px,3vw,34px)}
-.tp-window.open{display:block}
-.tp-close{position:sticky;float:right;top:0;font-size:22px!important;padding:5px 12px!important}
-.tp-content{clear:both}
-.tp-content small{color:#69e7ff;letter-spacing:.2em;font-size:10px}
-.tp-content h2{font:900 clamp(30px,5vw,56px) 'Barlow Condensed';margin:8px 0 10px}
-.tp-content p{color:#9bb9c8;max-width:780px;line-height:1.45}
-.tp-res{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 22px}
-.tp-res span{background:#102838;border:1px solid #294b5d;padding:8px 10px;font-size:10px;color:#81a6ba}
-.tp-res b{color:#6be8ff;padding-left:6px}
-.tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:20px 0}
-.tp-grid article,.tp-missions article{background:linear-gradient(140deg,#0e2837,#091925);border:1px solid #244556;padding:16px;display:flex;flex-direction:column;gap:9px;min-height:140px}
-.tp-grid article b,.tp-missions article b{font:700 22px 'Barlow Condensed';color:#e7faff}
-.tp-grid article span,.tp-missions article span{font-size:12px;color:#91adbf;line-height:1.4}
-.tp-grid article strong{font-size:10px;color:#60dff5;letter-spacing:.08em;margin-top:auto}
-.tp-actions{display:flex;gap:8px;flex-wrap:wrap}
-.tp-note{color:#ffc17d!important;font-size:12px}
-.tp-missions{display:grid;gap:9px;margin-top:20px}
-.tp-missions article{min-height:90px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:14px}
-.tp-missions article>div{display:grid;gap:5px}
-.tp-missions article small{font-size:9px;color:#60e5f7;letter-spacing:.12em}
-.tp-missions article button{min-width:145px}
-.tp-missions article.locked{opacity:.5}
-.tp-missions article.done{border-color:#387e65}
-.tp-missions article.done button{background:#123a30}
-.tp-lock{padding:16px;border:1px solid #a97942;background:#2a2118;color:#ffd29b}
-.tp-lock p{color:#d0b28f}
-.tp-jaegers button{margin-top:10px}
-.tp-jaegers button:disabled,.tp-missions button:disabled{opacity:.45;cursor:not-allowed}
-@media(max-width:700px){.tp-nav{bottom:7px;gap:4px}.tp-nav button{padding:9px 8px;font-size:10px}.tp-window{inset:3% 3% 65px;padding:14px}.tp-missions article{align-items:flex-start;flex-direction:column}.tp-missions article button{width:100%}}
-
 .tp-grid article button{margin-top:5px;background:linear-gradient(90deg,#13384a,#0d2534);border-color:#2f647b;color:#80eaff}
 .tp-grid article button:hover:not(:disabled){background:#1a526a;border-color:#6de8ff}
 .tp-grid article button:disabled{opacity:.35;cursor:not-allowed}
-.tp-grid article input{background:#061522;border:1px solid #315365;color:#e9fbff;padding:10px;font:12px Rajdhani;outline:none}
+.tp-grid article input{background:#061522;border:1px solid #315365;color:#e9fbff;padding:10px;font:12px Rajdhani;outline:none;min-height:42px}
 .tp-grid article input:focus{border-color:#64dff4}
+
+/* Tactical card corner markers replacing thick left accent stripes */
 .tp-content .tp-grid article{position:relative;overflow:hidden}
-.tp-content .tp-grid article:before{content:"";position:absolute;left:0;top:0;width:3px;height:100%;background:linear-gradient(#5be5ff,#1b4357);opacity:.8}
+.tp-content .tp-grid article:before{content:"";position:absolute;right:0;top:0;width:16px;height:16px;border-top:2px solid #5fe6ff;border-right:2px solid #5fe6ff;opacity:.75;pointer-events:none}
 .tp-grid article strong{line-height:1.5}
-.tp-window{backdrop-filter:blur(12px)}
 .tp-nav button{border-radius:3px}
 .tp-nav button:active{transform:translateY(1px)}
-@media(max-width:480px){.tp-res span{flex:1;min-width:90px}.tp-grid{grid-template-columns:1fr}.tp-grid article{min-height:110px}.tp-window{inset:2% 2% 74px}.tp-nav button{font-size:9px;padding:8px 6px}}
 
 /* Dedicated construction and upgrade panels */
-.tp-build-grid article,.tp-upgrade-grid article{min-height:190px}
-.tp-grid article .tp-cost{display:block;color:#8fc6d8;font-size:10px;letter-spacing:.06em;line-height:1.4;padding:5px 0}
+.tp-build-grid article,.tp-upgrade-grid article{min-height:185px}
+.tp-grid article .tp-cost{display:block;color:#8fc6d8;font-size:10px;letter-spacing:.06em;line-height:1.4;padding:4px 0}
 .tp-build-grid article.locked{filter:saturate(.55);opacity:.52}
-.tp-build-grid article button,.tp-upgrade-grid article button{min-height:38px}
+.tp-build-grid article button,.tp-upgrade-grid article button{min-height:44px}
 .tp-nav button[data-panel="build"]{border-color:#5c9a78!important;color:#a8ffd0}
 .tp-nav button[data-panel="upgrades"]{border-color:#7e9eb5!important;color:#b9e8ff}
+
+/* Tactical HUD bar & Camera Explorer Controls (Pacific Rim Coastal Style) */
+#titan-hud{position:fixed;inset:0;z-index:18;pointer-events:none;color:#eef8ff;font-family:Rajdhani,Arial,sans-serif}
+.th-cam-bar{position:fixed;top:10px;left:50%;transform:translateX(-50%);display:flex;gap:3px;padding:3px 6px;background:#0a1218eb;border:1px solid #3c5464;pointer-events:auto;align-items:center;max-width:calc(100vw - 440px);overflow-x:auto;scrollbar-width:none}
+.th-cam-bar::-webkit-scrollbar{display:none}
+.th-cam-bar button{background:#121f29;border:1px solid #324a59;color:#cfe7f5;min-height:30px;padding:4px 7px;font:700 10px Rajdhani,sans-serif;letter-spacing:.06em;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.th-cam-bar button.active{background:#f2b705;border-color:#ffd84d;color:#0b1116}
+.th-cam-bar button:hover{border-color:#f2b705}
+
+/* Top-Center Horizontal Compass Bar */
+.th-compass{position:fixed;top:48px;left:50%;transform:translateX(-50%);width:min(360px,54vw);height:24px;background:#0a1218e6;border:1px solid #445a68;display:flex;align-items:center;justify-content:center;overflow:visible;pointer-events:none}
+.th-compass-track{display:flex;justify-content:space-around;width:100%;font:700 10px 'Barlow Condensed',Rajdhani,sans-serif;letter-spacing:.14em;color:#a8c0cf}
+.th-compass-blip{position:absolute;top:-3px;left:50%;width:6px;height:6px;margin-left:-3px;background:#ff4336;transform:rotate(45deg);transition:left .08s linear;opacity:0}
+.th-compass-deg{position:absolute;top:calc(100% + 2px);left:50%;transform:translateX(-50%);font:700 9px ui-monospace,monospace;color:#f2b705;font-variant-numeric:tabular-nums;background:#0a1218eb;border:1px solid #445a68;padding:1px 6px;line-height:11px;white-space:nowrap}
+
+/* Top-Right Compact Mission Objectives Card */
+.th-objectives{position:fixed;top:14px;right:142px;min-width:176px;max-width:214px;background:#0a1218eb;border:1px solid #445a68;border-top:2px solid #f2b705;padding:6px 10px;pointer-events:none}
+.th-obj-head{font:800 10px 'Barlow Condensed',Rajdhani,sans-serif;letter-spacing:.14em;color:#f2b705;margin-bottom:2px}
+.th-obj-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font:700 11.5px Rajdhani,sans-serif;color:#f2f9ff}
+.th-obj-row b{font-variant-numeric:tabular-nums;color:#f2b705}
+.th-obj-bar{height:4px;background:#1e2b36;margin:4px 0}
+.th-obj-bar i{display:block;height:100%;background:#f2b705}
+.th-obj-meta{display:flex;justify-content:space-between;gap:6px;font:600 9.5px Rajdhani,sans-serif;color:#9fc0d4}
+
+/* Bottom-Left SVG Jaeger Limb-Integrity Paper-Doll Diagram */
+.th-paperdoll{position:fixed;left:162px;bottom:76px;display:flex;gap:10px;align-items:center;background:#0a1218eb;border:1px solid #3c5464;border-left:3px solid #f2b705;padding:8px 11px;pointer-events:none;min-width:188px}
+.th-doll-svg{width:46px;height:68px;flex-shrink:0}
+.th-doll-svg rect,.th-doll-svg polygon{fill:#dff6ff;stroke:#0b1218;stroke-width:1.6}
+.th-doll-svg circle{fill:#48f2ff;stroke:#0b1218;stroke-width:1.2}
+.th-pd-stats{display:flex;flex-direction:column;gap:3px;min-width:108px}
+.th-pd-name{font:800 13px 'Barlow Condensed',Rajdhani,sans-serif;letter-spacing:.08em;color:#f2b705}
+.th-pd-stats label{display:flex;justify-content:space-between;font:700 10px Rajdhani,sans-serif;color:#c9e1ee;letter-spacing:.06em}
+.th-pd-stats label b{font-variant-numeric:tabular-nums;color:#fff}
+.th-pd-bar{height:6px;background:#1a2630;border:1px solid #344a58;overflow:hidden}
+.th-pd-bar i{display:block;height:100%;background:#3ee6a8}
+.th-pd-bar.en i{background:#46dbff}
+
+/* Bottom-Right Iconic Yellow/Amber Weapon & Call-In Action Bar */
+.th-action-bar{position:fixed;right:16px;bottom:76px;display:flex;gap:5px;flex-wrap:wrap;max-width:560px;justify-content:flex-end;pointer-events:auto}
+.th-action-bar button{background:#0b141beb;border:1px solid #496070;color:#eaf6ff;min-height:40px;padding:6px 10px;font:700 11px 'Barlow Condensed',Rajdhani,sans-serif;letter-spacing:.07em;cursor:pointer;white-space:nowrap;transition:border-color .15s,background .15s,opacity .15s}
+.th-action-bar button:hover:not(:disabled){border-color:#f2b705;background:#1e2d38}
+.th-action-bar button:disabled,.th-action-bar button.cooling{opacity:.44;cursor:not-allowed}
+.th-action-bar button.primary{background:#f2b705;border-color:#ffd84d;color:#0a1014}
+.th-action-bar button.amber{background:#2a220e;border-color:#f2b705;color:#ffd85a}
+.th-action-bar button.air{background:#2e1d10;border-color:#ff8f2e;color:#ffd09e}
+.th-action-bar button.cam{background:#0f2836;border-color:#4bd8ff;color:#b8f3ff}
+.th-action-bar button.active{background:#185942;border-color:#4ef2aa;color:#ffffff}
+
+/* Support Helicopter Tactical Vision HUD (5 · HELI) */
+.th-heli-hud{position:fixed;inset:0;pointer-events:none;display:none;z-index:17}
+.th-heli-hud.visible{display:block}
+.th-hh-corner{position:absolute;width:44px;height:44px;border:2px solid #f2b705b8}
+.th-hh-corner.tl{top:86px;left:26px;border-right:none;border-bottom:none}
+.th-hh-corner.tr{top:86px;right:26px;border-left:none;border-bottom:none}
+.th-hh-corner.bl{bottom:180px;left:26px;border-right:none;border-top:none}
+.th-hh-corner.br{bottom:180px;right:26px;border-left:none;border-top:none}
+.th-hh-reticle{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border:1px solid #4bd8ffaa;border-radius:50%}
+.th-hh-reticle:before,.th-hh-reticle:after{content:"";position:absolute;background:#f2b705cc}
+.th-hh-reticle:before{left:50%;top:-10px;bottom:-10px;width:1px;margin-left:-0.5px}
+.th-hh-reticle:after{top:50%;left:-10px;right:-10px;height:1px;margin-top:-0.5px}
+.th-hh-reticle i{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#ff5533}
+.th-hh-top{position:fixed;top:92px;left:50%;transform:translateX(-50%);display:flex;gap:12px;align-items:center;padding:5px 12px;background:#0a1218e6;border:1px solid #4bd8ff;font:700 11px ui-monospace,monospace;color:#c9f4ff;letter-spacing:.08em}
+.th-hh-top b{color:#f2b705}
+.th-hh-top b.firing{color:#ff6a33}
+.th-hh-bottom{position:fixed;left:50%;bottom:184px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;padding:5px 10px;background:#0a1218eb;border:1px solid #f2b705;pointer-events:auto;font:700 11px ui-monospace,monospace;color:#e7f6ff}
+.th-hh-bottom button{min-height:32px;padding:4px 10px;background:#2e1d10;border:1px solid #ff8f2e;color:#ffd09e;font:700 11px 'Barlow Condensed',Rajdhani,sans-serif;letter-spacing:.08em;cursor:pointer}
+.th-hh-bottom button.cooling{opacity:.45;cursor:not-allowed}
+.th-hh-bottom #th-hh-exit{background:#0f2836;border-color:#4bd8ff;color:#b8f3ff}
+
+/* Keyboard & Touch Guide Modal */
+.th-keys-modal{position:fixed;inset:0;z-index:72;background:#040a10d4;display:grid;place-items:center;padding:16px;pointer-events:auto}
+.th-keys-modal[hidden]{display:none}
+.th-keys-card{width:min(100%,680px);background:#0a131bf7;border:1px solid #f2b705;padding:16px;color:#eaf6ff;box-shadow:0 18px 56px #000d}
+.th-keys-head{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #355061;padding-bottom:8px;margin-bottom:12px;font:800 16px 'Barlow Condensed',Rajdhani,sans-serif;letter-spacing:.12em;color:#f2b705}
+.th-keys-head button{min-height:34px;padding:4px 12px;background:#16242f;border:1px solid #4d6a7c;color:#eaf6ff;font:700 11px Rajdhani,sans-serif;cursor:pointer}
+.th-keys-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.th-keys-grid > div{background:#0f1c26;border:1px solid #2b4554;padding:10px}
+.th-keys-grid small{display:block;color:#5fe6fa;font-size:10px;font-weight:700;letter-spacing:.12em;margin-bottom:5px}
+.th-keys-grid p{margin:3px 0;font-size:12.5px;color:#d6ecf7;line-height:1.35}
+.th-keys-grid b{color:#ffd85a;font-family:ui-monospace,monospace;font-size:11px;background:#1c2934;padding:1px 4px;border:1px solid #3b5363}
+
+/* Swap Reinforce Strip inside Defeat Modal */
+.tp-swap-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px;padding:8px;background:#0a1620;border:1px solid #f2b705}
+.tp-swap-row small{width:100%;font-size:10px;color:#ffd454;letter-spacing:.1em;font-weight:700}
+.tp-swap-row button{flex:1 1 auto;min-height:36px;cursor:pointer;background:#241d0b;border:1px solid #f2b705;color:#ffe07a;font:700 11px Rajdhani,sans-serif;letter-spacing:.06em;padding:5px 8px}
+
+/* Virtual Analog Joystick (PC optional / Mobile primary) */
+.th-joy-wrap{position:fixed;left:16px;bottom:76px;width:134px;height:134px;pointer-events:auto;touch-action:none;user-select:none;display:grid;place-items:center}
+.th-joy-base{position:relative;width:122px;height:122px;border-radius:50%;background:radial-gradient(circle,#0b1924d4 0%,#060f16e6 72%);border:1.5px solid #f2b705;box-shadow:0 0 22px rgba(242,183,5,0.16),inset 0 0 16px rgba(0,0,0,0.45)}
+.th-joy-ring{position:absolute;inset:20px;border-radius:50%;border:1px dashed #6d8594;pointer-events:none}
+.th-joy-knob{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe066,#a87b00);border:1.5px solid #fff3b8;box-shadow:0 0 12px rgba(242,183,5,0.42);pointer-events:none;transition:transform .04s linear}
+
+/* Locked Kaiju Target HUD & Active Mission Pill */
+.th-target-pill{position:fixed;top:86px;right:142px;pointer-events:none;display:none;flex-direction:column;gap:3px;min-width:206px;max-width:258px;padding:7px 11px;background:#0a1218eb;border:1px solid #ff5a36;box-shadow:0 6px 20px #000a;z-index:19}
+.th-target-pill.visible{display:flex}
+.th-target-pill .th-tgt-head{display:flex;justify-content:space-between;gap:8px;font:700 10.5px Rajdhani,sans-serif;letter-spacing:.08em;color:#ff9e8c}
+.th-target-pill .th-tgt-name{font:700 15px 'Barlow Condensed',Rajdhani,sans-serif;color:#fff;letter-spacing:.05em}
+.th-target-pill .th-tgt-bar{height:5px;background:#241114;border:1px solid #6b2a22;overflow:hidden}
+.th-target-pill .th-tgt-bar i{display:block;height:100%;background:linear-gradient(90deg,#ff4d36,#ffa14a)}
+.th-target-pill .th-tgt-meta{font:600 10px Rajdhani,sans-serif;color:#cde7f2;display:flex;justify-content:space-between}
+
+/* Mobile Portrait Combat HUD */
+@media(max-width:720px){
+  .th-cam-bar{top:146px;left:8px;right:8px;transform:none;max-width:none;gap:4px;padding:3px 5px;justify-content:flex-start}
+  .th-cam-bar button{min-height:34px;padding:4px 8px;font-size:10px}
+  .th-compass{top:188px;width:calc(100vw - 16px);height:22px}
+  .th-objectives{display:none}
+  .th-paperdoll{display:none}
+  .th-joy-wrap{left:8px;bottom:62px;width:118px;height:118px}
+  .th-joy-base{width:110px;height:110px}
+  .th-joy-knob{width:42px;height:42px;margin:-21px 0 0 -21px}
+  .th-action-bar{left:auto;right:8px;bottom:60px;gap:4px;max-width:calc(100vw - 132px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .th-action-bar button{min-height:36px;padding:4px 4px;font-size:9px;letter-spacing:.03em;overflow:hidden;text-overflow:ellipsis}
+  .th-action-bar #th-kit{grid-column:1 / -1;min-height:30px;border-color:#4ef2aa;color:#b8ffe0}
+  .th-target-pill{top:228px;right:8px;min-width:152px;max-width:190px;padding:5px 8px}
+  .th-hh-top{top:228px;font-size:9px;gap:6px;padding:4px 8px;max-width:92vw;flex-wrap:wrap;justify-content:center}
+  .th-hh-bottom{bottom:266px;gap:4px;padding:4px 6px;font-size:9px;flex-wrap:wrap;justify-content:center;max-width:94vw}
+  .th-hh-corner{width:28px;height:28px}
+  .th-hh-corner.tl,.th-hh-corner.tr{top:222px}
+  .th-hh-corner.bl,.th-hh-corner.br{bottom:212px}
+  .th-keys-grid{grid-template-columns:1fr}
+}
+
+/* Mobile Landscape Combat HUD */
+@media(max-height:500px) and (max-width:960px){
+  .th-cam-bar{top:6px;left:198px;right:78px;transform:none;max-width:none;gap:3px;padding:3px 5px;flex-wrap:nowrap;justify-content:flex-start}
+  .th-cam-bar button{min-height:28px;padding:3px 6px;font-size:9px}
+  .th-compass{top:42px;width:240px;height:20px}
+  .th-objectives{display:none}
+  .th-paperdoll{display:none}
+  .th-joy-wrap{left:8px;bottom:52px;width:104px;height:104px}
+  .th-joy-base{width:96px;height:96px}
+  .th-joy-knob{width:36px;height:36px;margin:-18px 0 0 -18px}
+  .th-action-bar{left:auto;right:8px;bottom:54px;gap:3px;max-width:calc(100vw - 124px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .th-action-bar button{min-height:32px;padding:3px 5px;font-size:8.5px}
+  .th-target-pill{top:80px;right:86px;min-width:160px;padding:4px 8px}
+  .th-hh-top{top:74px;font-size:9px}
+  .th-hh-bottom{bottom:108px;font-size:9px}
+  #titan-panels .tp-nav{bottom:6px;padding:4px 6px;gap:4px}
+  #titan-panels .tp-nav button{min-height:34px;padding:4px 8px;font-size:10px}
+}
+
+/* PDF Page 7: Archipelago Tactical Map, Jaeger Schematic Telemetry, Inventory Icons & Audio Controls */
+.tp-map-box{margin:12px 0 16px;border:1px solid #2b6277;background:#071724;padding:10px}
+.tp-map-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:10px;letter-spacing:.1em;color:#73e6fa;margin-bottom:8px}
+.tp-map-head span:last-child{color:#9bb9c8}
+.tp-map-svg{display:block;width:100%;height:auto;border:1px solid #1a4457}
+.tp-jaeger-thumb{display:block;width:100%;height:96px;object-fit:cover;object-position:center 30%;border:1px solid #2a5b6f;background:#061420}
+.tp-jaegers article.selected{border-color:#5fe8ff;box-shadow:inset 0 0 22px rgba(72,226,255,0.12)}
+.tp-stat-bars{display:grid;gap:6px;margin:4px 0}
+.tp-stat-bars label{display:flex;justify-content:space-between;font-size:10px;color:#8cb2c4;letter-spacing:.08em}
+.tp-stat-bars label em{font-style:normal;color:#6ef0ff;font-weight:700;font-variant-numeric:tabular-nums}
+.tp-stat-bars i{display:block;height:4px;background:#143040}
+.tp-stat-bars i b{display:block;height:100%;background:linear-gradient(90deg,#2da9c9,#6cf2ff)}
+.tp-item-icon{width:46px;height:46px;display:block}
+.tp-file-btn{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;border:1px solid #ffb36d;background:linear-gradient(180deg,#3b2918,#21170e);color:#ffd5a8;min-height:42px;padding:8px 12px;font:700 11px Rajdhani,sans-serif;letter-spacing:.08em}
+.tp-file-btn:hover{border-color:#ffd09e;background:#4e351e}
+.tp-file-btn input{display:none}
+.tp-telemetry-strip{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;margin:10px 0 14px;padding:12px;border:1px solid #2c6278;background:linear-gradient(135deg,#071825,#0b2232)}
+.tp-telemetry-bars{display:grid;gap:4px}
+.tp-telemetry-bars small{font-size:9px;color:#65e6fa;letter-spacing:.12em}
+.tp-telemetry-dials{display:flex;align-items:center;gap:6px}
+.tp-telemetry-wave{display:flex;align-items:flex-end;gap:3px;height:36px;padding:4px 6px;border:1px solid #1e4b5e;background:#05111a}
+.tp-telemetry-wave span{width:4px;background:linear-gradient(180deg,#64f0ff,#227d98);display:block}
+.tp-vol-row{display:flex;align-items:center;gap:8px;font-size:10px;color:#8cc6d8;letter-spacing:.08em;margin-top:4px}
+.tp-vol-row input[type="range"]{flex:1;accent-color:#5fe8ff;cursor:pointer}
+@media(max-width:520px){
+  .tp-telemetry-strip{grid-template-columns:1fr;gap:8px}
+}
+
+.tp-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+#titan-panels .tp-tabs button{background:#0b2231;border:1px solid #2b5d73;color:#9cdbef;padding:7px 12px;font:700 11px Rajdhani,sans-serif;letter-spacing:.08em;min-height:36px}
+#titan-panels .tp-tabs button.active{background:linear-gradient(90deg,#195b76,#134358);border-color:#64ecff;color:#fff;box-shadow:inset 0 0 12px rgba(95,232,255,0.22)}
+.tp-select{width:100%;background:#061522;border:1px solid #2e5d72;color:#dff8ff;padding:8px;font:600 12px Rajdhani,sans-serif;min-height:38px}
+.tp-content h3{font:700 16px 'Barlow Condensed',Rajdhani,sans-serif;letter-spacing:.1em;color:#73e6fa;margin:18px 0 6px}
+.tp-nav button.active{background:#195974!important;border-color:#64ecff!important;color:#fff!important}
+.tp-chat-box{background:#05111a;border:1px solid #245063;padding:10px;max-height:140px;overflow:auto;margin:10px 0;font-size:12px}
+.tp-chat-box p{margin:4px 0}
+
+/* Contextual 3D World Interaction Prompt */
+.th-interact-pill{position:fixed;left:50%;bottom:178px;transform:translateX(-50%);pointer-events:auto;background:#071b29f2;border:1px solid #5fe8ff;color:#e7fbff;padding:8px 16px;font:700 12.5px Rajdhani,sans-serif;letter-spacing:.08em;box-shadow:0 6px 26px #000a;cursor:pointer;display:none;align-items:center;gap:10px;z-index:21}
+.th-interact-pill.visible{display:inline-flex}
+.th-interact-pill em{font-style:normal;color:#ffb36d}
+
+/* Cinema mode hides HUD clutter for full 3D visual appreciation */
+body.cinema-mode #titan-hud .th-action-bar,
+body.cinema-mode #titan-hud .th-joy-wrap,
+body.cinema-mode #titan-hud .th-interact-pill,
+body.cinema-mode #titan-hud .th-target-pill,
+body.cinema-mode #titan-hud .th-compass,
+body.cinema-mode #titan-hud .th-objectives,
+body.cinema-mode #titan-hud .th-paperdoll,
+body.cinema-mode #titan-hud .th-heli-hud,
+body.cinema-mode #titan-panels .tp-nav,
+body.cinema-mode canvas:not(#world3d){opacity:0;pointer-events:none;transition:opacity .25s}
+
+@media(max-width:720px){
+  .th-interact-pill{left:8px;right:8px;transform:none;bottom:192px;font-size:10.5px;padding:6px 10px;max-width:none;justify-content:center;text-align:center}
+}
+@media(max-height:500px) and (max-width:960px){
+  .th-interact-pill{bottom:104px;font-size:11px;padding:6px 10px}
+}
+
+/* Base Level Roadmap, 7-Phase Construction Bars, Hangar Modules & Shop 3D Inspector */
+.tp-roadmap{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:6px;margin:8px 0 14px}
+.tp-roadmap div{border:1px solid #244f63;background:#071724;padding:7px 9px;font-size:10px;line-height:1.35}
+.tp-roadmap div.unlocked{border-color:#4ae6ff;background:#0b2435}
+.tp-roadmap div b{display:block;color:#73ecff;font-size:11px;letter-spacing:.08em}
+.tp-roadmap div span{color:#9cc2d2}
+.tp-phase-bar{height:6px;background:#0d2534;border:1px solid #26566b;margin:5px 0}
+.tp-phase-bar b{display:block;height:100%;background:linear-gradient(90deg,#ffb347,#5fe8ff)}
+.tp-badge-row{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}
+.tp-badge{display:inline-block;padding:2px 6px;font-size:9.5px;font-weight:700;letter-spacing:.07em;border:1px solid #2e6075;background:#081c29;color:#93dfff}
+.tp-badge.warn{border-color:#d9843b;color:#ffbe78;background:#24170c}
+.tp-badge.ok{border-color:#3ce8a4;color:#8bffcf;background:#0b241c}
+.tp-inspect-box{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;border:1px solid #5fe8ff;background:linear-gradient(135deg,#071a29,#0d2a3d);padding:12px;margin:10px 0 14px}
+.tp-inspect-box h4{margin:0 0 4px;font:700 15px 'Barlow Condensed',Rajdhani,sans-serif;letter-spacing:.08em;color:#7bf0ff}
+.tp-inspect-box p{margin:3px 0;font-size:12px;color:#cae9f5}
+@media(max-width:520px){
+  .tp-inspect-box{grid-template-columns:1fr}
+}
+
+/* PWA Install Button, Offline Connectivity Pill & iOS Install Guide */
+.tm-install-btn{border-color:#ffb36d!important;background:linear-gradient(180deg,#302214,#1a120a)!important;color:#ffd8ae!important}
+.tm-install-btn[hidden]{display:none!important}
+#titan-offline-pill{position:fixed;bottom:16px;left:22px;z-index:60;display:none;align-items:center;gap:8px;padding:7px 14px;border:1px solid #ffb36d;background:#1c1209ee;color:#ffd9ad;font:700 11px Rajdhani,sans-serif;letter-spacing:.08em;box-shadow:0 8px 24px #000a;pointer-events:none}
+@media(max-width:960px){
+  #titan-offline-pill{bottom:auto;top:max(6px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
+}
+#titan-offline-pill.visible{display:inline-flex}
+#titan-offline-pill.syncing{border-color:#4ef2aa;background:#0a241aed;color:#b4ffe0}
+#titan-offline-pill i{width:8px;height:8px;border-radius:50%;background:#ffb36d;display:block}
+#titan-offline-pill.syncing i{background:#4ef2aa}
+.tp-install-modal{position:fixed;inset:0;z-index:80;background:#030a12d9;display:grid;place-items:center;padding:16px}
+.tp-install-card{width:min(100%,420px);background:linear-gradient(145deg,#091f2e,#06111c);border:1px solid #5fe8ff;padding:20px;color:#e7f8ff;box-shadow:0 18px 60px #000c}
+.tp-install-card small{color:#5fe6fa;letter-spacing:.18em;font-size:10px}
+.tp-install-card h3{margin:6px 0 8px;font:800 24px 'Barlow Condensed',Rajdhani,sans-serif;letter-spacing:.06em}
+.tp-install-card p{font-size:13px;color:#a8c7d6;line-height:1.45;margin:0 0 10px}
+.tp-install-card ol{margin:0 0 14px;padding-left:18px;font-size:12.5px;color:#d6f1fc;line-height:1.55}
+.tp-install-card button{width:100%;min-height:42px;border:1px solid #5fe8ff;background:#144960;color:#fff;font:700 12px Rajdhani,sans-serif;letter-spacing:.1em;cursor:pointer}
+
+/* Outcome Modal (Victory / Defeat) */
+.tp-outcome-modal{position:fixed;inset:0;z-index:75;background:#030a12d9;display:grid;place-items:center;padding:16px}
+.tp-outcome-card{width:min(100%,480px);background:linear-gradient(155deg,#091f2e,#05101a);border:1px solid #5fe8ff;padding:22px;color:#e7f8ff;box-shadow:0 20px 64px #000d}
+.tp-outcome-card.defeat{border-color:#ff6f61;background:linear-gradient(155deg,#221114,#0d080b)}
+.tp-outcome-card small{color:#73e6fa;letter-spacing:.16em;font-size:10.5px;font-weight:700}
+.tp-outcome-card.defeat small{color:#ff9e94}
+.tp-outcome-card h2{margin:6px 0 8px;font:800 28px 'Barlow Condensed',Rajdhani,sans-serif;letter-spacing:.06em;line-height:1.05}
+.tp-outcome-card p{margin:0 0 12px;font-size:13.5px;color:#cde8f4;line-height:1.45}
+.tp-outcome-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 16px}
+.tp-outcome-stats div{background:#061622;border:1px solid #26566b;padding:8px 10px}
+.tp-outcome-stats small{display:block;font-size:9px;letter-spacing:.12em;color:#8ab9cb}
+.tp-outcome-stats b{display:block;font-size:15px;color:#fff;margin-top:2px;font-variant-numeric:tabular-nums}
+.tp-actions{display:flex;flex-wrap:wrap;gap:6px}
+.tp-outcome-card .tp-actions button{flex:1 1 auto;min-height:42px;cursor:pointer;border:1px solid #39718a;background:#102c3b;color:#dffaff;padding:9px 12px;font:700 12px Rajdhani,sans-serif;letter-spacing:.08em}
+#titan-panels .tp-actions button.primary,.tp-outcome-card .tp-actions button.primary{background:linear-gradient(90deg,#1a6582,#144d63);border-color:#6af0ff;color:#fff;box-shadow:0 0 16px rgba(95,232,255,0.2)}
+.tp-outcome-card .tp-actions button:hover{border-color:#74efff;background:#1a556e}
+
+/* Multi-Channel Tactical & Online Chat UI */
+.tp-chat-cmd-bar{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+#titan-panels .tp-chat-cmd-bar button{background:#091f2d;border-color:#2a5b70;color:#7de8ff;padding:5px 9px;min-height:30px;font-size:11px}
+#titan-panels .tp-chat-cmd-bar button:hover{border-color:#64ecff;background:#12384d}
+.tp-chat-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid #0e2a39;line-height:1.38}
+.tp-chat-row:last-child{border-bottom:none}
+.tp-chat-row.sys span{color:#9ce8ff}
+.tp-chat-row b{color:#ffd099}
+.tp-chat-row.sys b{color:#5fe8ff}
+.tp-chat-mod{display:inline-flex;gap:4px;flex-shrink:0}
+#titan-panels .tp-chat-mod button{padding:3px 6px;min-height:24px;font-size:9.5px;border-color:#534232;background:#1f1711;color:#ffc48c}
+.tp-chat-composer{display:flex;gap:6px;margin:6px 0 12px;align-items:stretch}
+.tp-chat-composer input{flex:1;min-width:0;background:#061522;border:1px solid #315365;color:#e9fbff;padding:9px 11px;font:13px Rajdhani,sans-serif;outline:none;min-height:42px}
+.tp-chat-composer input:focus{border-color:#64dff4}
+#titan-panels .tp-chat-composer button{min-width:86px;min-height:42px;background:linear-gradient(90deg,#185c77,#124459);border-color:#5fe6ff;color:#fff}
+
+@media(max-width:520px){
+  .tp-outcome-stats{grid-template-columns:1fr}
+  .tp-chat-composer{flex-direction:column}
+  .tp-chat-composer button{width:100%}
+}
+
+/* Director Admin, TITAN CORE Console, 3D Creation Forge & Multi-Track Evolution */
+#titan-panels .tp-nav button[data-panel="admin"]{border-color:#e6a94e;color:#ffd899;background:linear-gradient(180deg,#261b0e,#140f08)}
+#titan-panels .tp-nav button[data-panel="admin"].active{background:#8c5819;border-color:#ffd07b;color:#fff}
+.tp-toggle-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:8px 0 12px}
+#titan-panels .tp-toggle-grid button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:#081a26;border:1px solid #2b596e;color:#bfe8f7;padding:10px 12px;min-height:60px}
+#titan-panels .tp-toggle-grid button b{font-size:12px;letter-spacing:.08em;color:#fff}
+#titan-panels .tp-toggle-grid button span{font-size:11px;font-weight:500;letter-spacing:.03em;color:#8cc0d4}
+#titan-panels .tp-toggle-grid button.on{background:linear-gradient(135deg,#113b2f,#0a241c);border-color:#4ef2aa;box-shadow:inset 0 0 14px rgba(78,242,170,0.16)}
+#titan-panels .tp-toggle-grid button.on span{color:#a8ffe0}
+.tp-field-label{display:block;font-size:10px;letter-spacing:.09em;color:#8cc6d8;margin-top:4px;text-transform:uppercase}
+.tp-color-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:4px 0}
+.tp-color-row label{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;color:#bce8f7;letter-spacing:.06em}
+.tp-color-row input[type="color"]{width:40px;height:30px;padding:2px;background:#061522;border:1px solid #35677b;cursor:pointer}
+.tp-stat-sliders{display:grid;gap:6px;margin:6px 0}
+.tp-stat-sliders label{display:grid;gap:3px;font-size:11px;color:#aee3f5;letter-spacing:.05em}
+.tp-slider-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tp-stat-sliders label em,.tp-stat-sliders label i{font-style:normal;color:#6ef0ff;font-weight:700;font-variant-numeric:tabular-nums}
+.tp-stat-sliders input[type="range"]{width:100%;accent-color:#5fe8ff;cursor:pointer}
+.tp-swatch{display:inline-block;width:11px;height:11px;border:1px solid #dffaff;margin-right:5px;vertical-align:middle}
+.tp-json-box{width:100%;min-height:76px;max-height:140px;background:#05111a;border:1px solid #2b5a70;color:#c8f1ff;padding:8px;font:11px ui-monospace,SFMono-Regular,Consolas,monospace;resize:vertical;margin:4px 0}
+.tp-evo-banner{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;border:1px solid #e6a94e;background:linear-gradient(135deg,#1d160b,#0d1924);padding:12px 14px;margin:8px 0 12px}
+.tp-evo-banner small{color:#ffc773;font-size:10px;letter-spacing:.14em;font-weight:700}
+.tp-evo-banner h3{margin:3px 0;color:#fff;font:800 20px 'Barlow Condensed',Rajdhani,sans-serif;letter-spacing:.06em}
+.tp-evo-banner h3 b{color:#5fe8ff}
+.tp-evo-banner p{margin:0;font-size:12px;color:#b8d7e4}
+
+/* TITAN CORE Holographic Build Director Console */
+.tc-banner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;padding:12px 14px;margin:8px 0 12px;border:1px solid #4ef2aa;background:linear-gradient(135deg,#08202c,#0d2e26)}
+.tc-banner small{display:block;color:#72ffca;font-size:10px;letter-spacing:.15em;font-weight:700}
+.tc-banner h3{margin:2px 0;color:#fff;font:800 20px 'Barlow Condensed',Rajdhani,sans-serif;letter-spacing:.05em}
+.tc-role-bar{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+#titan-panels .tp-content .tc-role-bar button{background:#091f2d;border:1px solid #2b5d73;color:#9cdbef;padding:6px 10px;font-size:10.5px;min-height:34px}
+#titan-panels .tp-content .tc-role-bar button.active{background:linear-gradient(90deg,#1a5e4e,#12433a);border-color:#5fffbe;color:#fff}
+.tc-health-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:7px;margin:8px 0 12px}
+.tc-health-card{border:1px solid #28576d;background:#071724;padding:8px 10px}
+.tc-health-card.nominal{border-color:#3ce8a4}
+.tc-health-card.warning{border-color:#e6a94e}
+.tc-health-card.disconnected{border-color:#ff6b57}
+.tc-health-card b{display:block;font-size:12px;color:#e6f9ff;letter-spacing:.05em}
+.tc-health-card span{font-size:10.5px;color:#9cc2d2;display:block;margin-top:2px}
+.tc-diff-box{background:#05121c;border:1px solid #27586d;padding:7px 9px;font-size:10.5px;color:#a8def0;margin:4px 0}
+.tc-ai-box{border:1px solid #4beeff;background:linear-gradient(145deg,#071a29,#092434);padding:11px 13px;margin:8px 0 12px}
+.tc-ai-box p{margin:6px 0 0;font-size:12px;color:#cef2ff}
+
+
+
+
+/* Google Auth Pill, Earth Wars 3D Base Builder & Live Multi-Channel Chat */
+.menu-header-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.th-google-pill{background:#0b1a24!important;border:1px solid #4bd8ff!important;color:#eafaff!important;padding:6px 11px!important;font:700 10.5px/1 'Barlow Condensed',Rajdhani,sans-serif!important;letter-spacing:.08em!important;cursor:pointer;white-space:nowrap}
+.th-google-pill:hover{background:#123044!important;border-color:#7ef0ff!important}
+.th-google-pill.signed-in{background:#0d2c26!important;border-color:#41f09a!important;color:#b8ffdc!important}
+.th-build-toggle.active{background:#3a2c08!important;border-color:#f2b705!important;color:#ffe680!important}
+.th-ai-toggle{border-color:#41f09a!important;color:#a8ffd3!important}
+.th-chat-toggle.active{background:#0e2e40!important;border-color:#4bd8ff!important;color:#d6f8ff!important}
+
+body.build-mode .th-action-bar,
+body.build-mode .th-joy-wrap,
+body.build-mode .th-target-pill,
+body.build-mode .th-paperdoll,
+body.build-mode .th-objectives,
+body.build-mode .th-interact-pill{display:none!important}
+
+.th-build-bar[hidden],.th-build-inspector[hidden],.th-chat-drawer[hidden],.th-chat-auth-bar[hidden]{display:none!important}
+
+.th-build-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:26;width:min(96vw,980px);background:#0a1218eb;border:1px solid #4bd8ff;padding:8px 10px;display:flex;flex-direction:column;gap:7px;pointer-events:auto;box-shadow:0 8px 28px rgba(0,0,0,.62)}
+.th-ew-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font:600 11px/1.2 'Barlow Condensed',Rajdhani,sans-serif;letter-spacing:.06em;color:#bde8f7}
+.th-ew-meta b{color:#f2b705}
+.th-ew-actions{display:flex;gap:6px;flex-wrap:wrap}
+.th-ew-actions button{background:#0f212e;border:1px solid #35677b;color:#dff6ff;padding:5px 10px;font:700 10.5px 'Barlow Condensed',Rajdhani,sans-serif;letter-spacing:.07em;cursor:pointer}
+.th-ew-actions button.primary{background:#2d2207;border-color:#f2b705;color:#ffe47d}
+.th-ew-strip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.th-ew-card{display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:#0e1d27;border:1px solid #2b4d60;color:#eaf9ff;padding:7px 8px;cursor:pointer;text-align:left;min-width:0}
+.th-ew-card:hover{border-color:#4bd8ff;background:#132a38}
+.th-ew-card.active{border-color:#f2b705;background:#261f0b;box-shadow:inset 0 0 0 1px #f2b705}
+.th-ew-card.locked{opacity:.58}
+.th-ew-dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-bottom:2px}
+.th-ew-card b{font:700 11px/1.1 'Barlow Condensed',Rajdhani,sans-serif;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%}
+.th-ew-card small{font:600 9.5px/1 'Barlow Condensed',Rajdhani,sans-serif;color:#93c5d9;white-space:nowrap}
+
+.th-build-inspector{position:fixed;right:16px;top:92px;z-index:27;width:min(300px,90vw);background:#0a1218eb;border:1px solid #f2b705;padding:10px 12px;color:#e8f7ff;pointer-events:auto;box-shadow:0 10px 26px rgba(0,0,0,.6)}
+.th-ewi-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px}
+.th-ewi-head small{display:block;font:700 9.5px 'Barlow Condensed',Rajdhani,sans-serif;letter-spacing:.12em;color:#f2b705}
+.th-ewi-head b{font:800 16px/1.1 'Barlow Condensed',Rajdhani,sans-serif;letter-spacing:.05em}
+.th-ewi-head button{background:transparent;border:1px solid #35586b;color:#ccebf7;width:26px;height:26px;cursor:pointer;font-size:16px;line-height:1}
+.th-build-inspector p{margin:0 0 8px;font-size:11.5px;line-height:1.35;color:#a9cedd}
+.th-ewi-btns{display:grid;gap:6px}
+.th-ewi-btns button{background:#0f212e;border:1px solid #35677b;color:#e5f8ff;padding:7px 9px;font:700 11px 'Barlow Condensed',Rajdhani,sans-serif;letter-spacing:.06em;cursor:pointer;text-align:center}
+.th-ewi-btns button.primary{background:#12392b;border-color:#41f09a;color:#cbffe5}
+.th-ewi-btns button.danger{background:#2d1212;border-color:#ff5b4d;color:#ffd4d0}
+
+.th-chat-drawer{position:fixed;left:14px;bottom:84px;z-index:28;width:min(360px,92vw);height:min(410px,62vh);background:#0a1218eb;border:1px solid #4bd8ff;display:flex;flex-direction:column;pointer-events:auto;box-shadow:0 12px 30px rgba(0,0,0,.66)}
+.th-chat-head{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-bottom:1px solid #1d3c4d;font:700 11.5px 'Barlow Condensed',Rajdhani,sans-serif;letter-spacing:.1em;color:#4bd8ff}
+.th-chat-head button{background:transparent;border:1px solid #2b4f62;color:#d6f5ff;width:24px;height:24px;cursor:pointer;font-size:16px;line-height:1}
+.th-chat-tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid #1d3c4d}
+.th-chat-tabs button{background:#08131b;border:none;border-right:1px solid #17303f;color:#8cb8ca;padding:7px 4px;font:700 10px 'Barlow Condensed',Rajdhani,sans-serif;letter-spacing:.06em;cursor:pointer}
+.th-chat-tabs button:last-child{border-right:none}
+.th-chat-tabs button.active{background:#102b3c;color:#ffe680;box-shadow:inset 0 -2px 0 #f2b705}
+.th-chat-auth-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 9px;background:#0e2230;border-bottom:1px solid #20495e;font-size:10.5px;color:#c7ecfa}
+.th-chat-log{flex:1;overflow-y:auto;padding:8px 10px;display:flex;flex-direction:column;gap:7px;font-size:12px}
+.th-chat-msg{background:#0d1c26;border-left:2px solid #3c7d96;padding:6px 8px}
+.th-chat-msg.mine{border-left-color:#f2b705;background:#1a1a12}
+.th-chat-msg.ai{border-left-color:#41f09a;background:#0a221d}
+.th-chat-msg b{color:#eafaff;font-size:11px;font-family:'Barlow Condensed',Rajdhani,sans-serif;letter-spacing:.05em}
+.th-chat-msg span{color:#6ecae6;font-size:9.5px;font-weight:700}
+.th-chat-msg p{margin:3px 0 0;color:#c4e3ef;line-height:1.35;word-break:break-word}
+.th-chat-empty{color:#8eb5c4;font-size:11.5px;line-height:1.4;padding:12px 4px;text-align:center}
+.th-chat-form{display:flex;gap:6px;padding:8px;border-top:1px solid #1d3c4d;background:#071016}
+.th-chat-form input{flex:1;min-width:0;background:#0d1d28;border:1px solid #2d5a70;color:#eefaff;padding:7px 9px;font-size:12px;outline:none}
+.th-chat-form input:focus{border-color:#4bd8ff}
+.th-chat-form button{background:#123347;border:1px solid #4bd8ff;color:#e5f9ff;padding:0 12px;font:700 11px 'Barlow Condensed',Rajdhani,sans-serif;letter-spacing:.08em;cursor:pointer}
+
+@media (max-width:768px){
+  .th-build-bar{bottom:8px;width:98vw;padding:7px 8px}
+  .th-ew-strip{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+  .th-ew-card{padding:6px 6px}
+  .th-ew-meta{font-size:10px}
+  .th-build-inspector{top:auto;bottom:146px;right:8px;left:8px;width:auto}
+  .th-chat-drawer{left:8px;right:8px;width:auto;bottom:76px;height:56vh}
+}
+
+/* Mobile-First Safe Areas (notch/status bar/navigation bar) & Android Virtual Keyboard */
+.th-cam-bar{padding-top:max(4px,var(--sat))!important;padding-left:max(6px,var(--sal))!important;padding-right:max(6px,var(--sar))!important}
+.th-action-bar{padding-bottom:max(8px,var(--sab))!important;padding-right:max(8px,var(--sar))!important}
+.th-joy-wrap{bottom:max(14px,calc(14px + var(--sab)))!important;left:max(14px,calc(14px + var(--sal)))!important}
+.th-build-bar{bottom:max(14px,calc(10px + var(--sab)))!important;padding-left:max(10px,var(--sal))!important;padding-right:max(10px,var(--sar))!important}
+.th-chat-drawer{bottom:calc(max(76px,calc(70px + var(--sab))) + var(--kb-offset,0px))!important;left:max(12px,var(--sal))!important;max-height:calc(100dvh - 110px - var(--sat) - var(--sab) - var(--kb-offset,0px))!important}
+#titan-panels .tp-window{padding-bottom:var(--sab);max-height:calc(100dvh - 24px - var(--sat) - var(--sab) - var(--kb-offset,0px))}
+#titan-menu header{padding-top:max(10px,var(--sat))!important;padding-left:max(14px,var(--sal))!important;padding-right:max(14px,var(--sar))!important}
+#titan-menu .tm-bottom{padding-bottom:max(8px,var(--sab))!important;padding-left:max(14px,var(--sal))!important;padding-right:max(14px,var(--sar))!important}
+.th-keys-modal{padding:max(12px,var(--sat)) max(12px,var(--sar)) max(12px,var(--sab)) max(12px,var(--sal))!important;overflow-y:auto}
+#titan-offline-pill{bottom:max(10px,calc(8px + var(--sab)))!important}
+.th-chat-form input{font-size:16px!important}
+@media(max-width:768px){
+  .th-chat-drawer{left:max(8px,var(--sal))!important;right:max(8px,var(--sar))!important;width:auto!important;bottom:calc(max(10px,var(--sab)) + var(--kb-offset,0px))!important}
+  .th-build-bar{bottom:max(8px,var(--sab))!important}
+  .th-cam-bar{max-width:100vw;overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch}
+}
+
+/* Overdrive / Furia de Reactor, Floating Damage Popups, Pause Modal & Daily Rewards */
+.th-pd-bar.od i{background:linear-gradient(90deg,#f59e0b,#ffe066)!important}
+.th-action-bar button.od{border-color:#d98b1c!important;color:#ffe694!important}
+.th-action-bar button.od.ready{background:#3a2705!important;border-color:#ffd24d!important;color:#fff4c2!important;box-shadow:0 0 12px rgba(255,198,58,.55)}
+
+.th-dmg-layer{position:fixed;inset:0;pointer-events:none;z-index:19;overflow:hidden}
+.th-dmg-pop{position:fixed;top:0;left:0;font:900 16px/1 'Barlow Condensed',Rajdhani,sans-serif;letter-spacing:.04em;text-shadow:0 2px 6px rgba(0,0,0,.92),0 0 10px rgba(0,0,0,.65);will-change:transform,opacity;white-space:nowrap}
+
+.th-pause-card{max-width:440px!important}
+.th-pause-body{display:grid;gap:12px;padding-top:10px}
+.th-slider-row{display:grid;grid-template-columns:108px 1fr 44px;align-items:center;gap:10px;font:700 12px 'Barlow Condensed',Rajdhani,sans-serif;letter-spacing:.08em;color:#d6f2ff}
+.th-slider-row input[type=range]{accent-color:#3ce3ff;width:100%}
+.th-slider-row b{text-align:right;color:#ffd86b}
+.th-pause-qual{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font:700 12px 'Barlow Condensed',Rajdhani,sans-serif;letter-spacing:.08em;color:#a9cedd}
+.th-pause-qual button{background:#0e1f2b;border:1px solid #2e596e;color:#dff6ff;padding:6px 10px;font:700 11px 'Barlow Condensed',Rajdhani,sans-serif;cursor:pointer}
+.th-pause-qual button.active{background:#12374a;border-color:#4bd8ff;color:#ffffff}
+.th-pause-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.th-pause-actions button{background:#0f212e;border:1px solid #35677b;color:#e5f8ff;padding:10px 12px;font:700 12px 'Barlow Condensed',Rajdhani,sans-serif;letter-spacing:.07em;cursor:pointer}
+.th-pause-actions button.primary{background:#163d4f;border-color:#4bd8ff;color:#fff}
+
+.tp-wave-btn{background:#2d1610!important;border-color:#ff8f42!important;color:#ffdfc7!important}
+.tp-daily-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:8px 0 14px}
+.tp-daily-card{background:#0b1a24;border:1px solid #244456;padding:8px 6px;display:flex;flex-direction:column;gap:3px;text-align:center}
+.tp-daily-card.ready{border-color:#f2b705;background:#261f0b;box-shadow:inset 0 0 0 1px #f2b705}
+.tp-daily-card.done{border-color:#2e855c;background:#0a2219;opacity:.82}
+.tp-daily-card b{font:800 11.5px 'Barlow Condensed',Rajdhani,sans-serif;letter-spacing:.08em;color:#f4fcff}
+.tp-daily-card small{font-size:10px;line-height:1.25;color:#9ac6d8}
+.tp-daily-card span{font:700 10px 'Barlow Condensed',Rajdhani,sans-serif;color:#ffd86b}
+@media(max-width:768px){
+  .tp-daily-strip{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .th-pause-actions{grid-template-columns:1fr}
+}
+

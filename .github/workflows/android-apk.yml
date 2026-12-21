@@ -1,0 +1,81 @@
+name: Build Android APK & AAB
+
+on:
+  workflow_dispatch:
+    inputs:
+      server_url:
+        description: 'URL publica HTTPS para actualizaciones en vivo (ej. https://tu-app.run.app). Deja vacio para APK 100% offline.'
+        required: false
+        default: ''
+      version_name:
+        description: 'Version visible (ej. 1.1.0)'
+        required: false
+        default: '1.1.0'
+      version_code:
+        description: 'Version entera incremental (ej. 2)'
+        required: false
+        default: '2'
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'android/**'
+      - 'capacitor.config.ts'
+      - 'vite.config.ts'
+      - 'package.json'
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    env:
+      APP_VERSION_NAME: ${{ github.event.inputs.version_name || '1.1.0' }}
+      APP_VERSION_CODE: ${{ github.event.inputs.version_code || github.run_number }}
+      CAP_SERVER_URL: ${{ github.event.inputs.server_url || secrets.CAP_SERVER_URL || '' }}
+      VITE_API_BASE_URL: ${{ github.event.inputs.server_url || secrets.VITE_API_BASE_URL || '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Typecheck & Unit Tests
+        run: npm run typecheck && npx --yes tsx --test tests/*.test.ts
+
+      - name: Build web dist & sync Capacitor Android
+        run: npm run build && npx cap sync android
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x android/gradlew
+
+      - name: Build Debug APK
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon
+
+      - name: Build Release AAB
+        working-directory: android
+        run: ./gradlew bundleRelease --no-daemon
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TitanesDelAbismo-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Upload AAB artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TitanesDelAbismo-release-aab
+          path: android/app/build/outputs/bundle/release/app-release.aab
