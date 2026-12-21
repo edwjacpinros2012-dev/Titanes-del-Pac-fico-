@@ -1,6 +1,10 @@
 .godot/
 .import/
 .export/
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
 *.tmp
 *.log
 .DS_Store

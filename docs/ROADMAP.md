@@ -1,7 +1,7 @@
 # Ruta de desarrollo
 
 ## Objetivo
-Juego 3D original de guerra de robots gigantes contra monstruos colosales. El jugador empieza como recluta con un Mark I y una base pequeña, explora, investiga, construye y progresa mientras las amenazas presionan regiones. Motor: Godot 4.
+Juego 3D original de guerra de robots gigantes contra monstruos colosales. Arquitectura objetivo: TypeScript, Three.js, Phaser para los sistemas 2D que aporten valor, Vite y Capacitor para Android. Godot permanece temporalmente como sistema heredado; solo se retirará al demostrar reemplazo de sistemas, contenido y pruebas.
 
 ## Hitos
 - [x] Repositorio y prototipo inicial.
@@ -44,6 +44,16 @@ Juego 3D original de guerra de robots gigantes contra monstruos colosales. El ju
 - [ ] Preparar política de privacidad, ficha, clasificación y formularios de Play Console.
 - [ ] Completar pruebas cerradas y solicitar acceso a producción.
 - [ ] Enviar a revisión de Google y esperar su decisión.
+
+## Migración web-first
+- [x] Auditar estructura, estado limpio de `main`, dependencias, escenas, scripts, recursos, pruebas y workflows.
+- [x] Confirmar build web Vite/TypeScript y uso de Three.js/Phaser en navegador.
+- [x] Reparar un `NameError` que hacía fallar el sanity check Godot existente.
+- [x] Añadir pruebas focalizadas del guardado y transacciones web y validación de JSON/SVG.
+- [x] Fortalecer workflow web con `npm ci`, auditoría npm, pruebas, validación de datos y build.
+- [ ] Migrar y verificar los sistemas Godot pendientes y consolidar contenido sin duplicar reglas.
+- [ ] Integrar y probar Capacitor/Android.
+- [ ] Retirar escenas, scripts, pruebas y workflows Godot solo tras aprobar cobertura funcional, paridad de contenido y validación Android/web.
 
 ## Economía
 La moneda y el mercado son exclusivamente sistemas ficticios de juego. No se implementarán compras con dinero real, microtransacciones, suscripciones, anuncios ni Google Play Billing.

@@ -2,6 +2,14 @@
 
 | Área | Estado real |
 |---|---|
+| Aplicación web | Menú, escena 3D y paneles locales ejecutables; no equivale a paridad con Godot |
+| Three.js | Renderiza el mundo 3D web en navegador; falta medir rendimiento móvil |
+| Phaser | Coordina escena, input y HUD 2D; no controla el renderizado del mundo Three.js |
+| Sistemas TypeScript | Economía, mejoras, campaña y guardado local probados con unit tests focalizados |
+| Capacitor / Android web | No integrado; no hay APK/AAB ni prueba física |
+| Recursos reutilizables | Seis ilustraciones SVG en `public/assets`; `assets/` contiene solo inventario/README, sin modelos/texturas/audio finales |
+| Datos neutrales | JSON validable; dos recursos `.tres` son específicos de Godot y requieren conversión |
+| Sistemas del proyecto Godot | Se mantienen y se validan por separado hasta demostrar reemplazo y conservar recursos |
 | Prototipo 3D | Código creado; pendiente de prueba local en Godot |
 | Titán Alfa | Escena provisional integrada; no es modelo final |
 | Controlador y enlace de pilotos | Código conectado al flujo principal; falta prueba local |
