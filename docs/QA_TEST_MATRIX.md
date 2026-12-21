@@ -1,25 +1,23 @@
 # Matriz de pruebas antes de instalar o publicar
 
-## Importación y arranque
+## Web CI y navegador
+- [ ] Instalación limpia con `npm ci`.
+- [ ] `npm audit --audit-level=high`.
+- [ ] `npm run typecheck`, `npm test`, `npm run validate:resources` y `npm run build`.
+- [ ] Abrir menú, desplegar, navegar paneles, completar combate, cambiar Jaeger y persistir progreso.
+- [ ] Comprobar consola, WebGL, resize, teclado y controles táctiles en navegadores reales.
+
+## Android Capacitor
+- [ ] Configuración de Capacitor y build APK/AAB reproducible.
+- [ ] Instalar, iniciar, suspender/reanudar, cerrar y abrir en dispositivo físico.
+- [ ] Probar teléfono pequeño/grande y tableta, orientación horizontal y multitáctil.
+- [ ] Comprobar escala de interfaz, memoria, temperatura y estabilidad.
+- [ ] Confirmar persistencia después de reiniciar la aplicación.
+
+## Proyecto Godot heredado (mientras siga en el repositorio)
 - [ ] Godot 4.3 importa el proyecto sin errores.
 - [ ] La escena principal abre sin errores ni nodos faltantes.
-- [ ] No aparecen errores rojos durante 15 minutos de juego.
-- [ ] El cierre normal y la suspensión guardan el perfil.
-
-## Android físico
-- [ ] Instalar APK en Android ARM64.
-- [ ] Probar ARMv7 solo en un dispositivo compatible disponible.
-- [ ] Probar teléfono pequeño, teléfono grande y tableta.
-- [ ] Probar controles táctiles y multitáctil.
-- [ ] Probar orientación horizontal, rotación y reanudación.
-- [ ] Comprobar memoria, temperatura, batería y estabilidad.
-- [ ] Confirmar que el guardado sobrevive a cerrar y volver a abrir.
-
-## PC y navegador
-- [ ] Teclado y mando en Windows.
-- [ ] Teclado y mando en Linux.
-- [ ] WebAssembly y WebGL 2.0 en Chrome/Firefox.
-- [ ] Revisar consola del navegador y escala de interfaz.
+- [ ] Ejecutar pruebas de lógica y smoke test solo mientras el código Godot se conserve.
 
 ## Juego y progresión
 - [ ] Recursos no superan capacidad de almacén.

@@ -1,12 +1,14 @@
 # Titanes del Pacífico
 
-Juego 3D de exploración, supervivencia, recolección, fabricación, construcción y guerra de robots gigantes contra monstruos colosales, desarrollado con Godot 4. El nombre es provisional y debe cambiarse antes de una publicación comercial.
+Prototipo de juego de acción y estrategia con una migración gradual desde Godot a una aplicación web. La ruta objetivo es TypeScript, Three.js para el mundo 3D, Phaser para entrada/ciclo de juego e interfaz 2D, Vite y Capacitor para Android. **La migración no está completa:** el repositorio todavía contiene el proyecto y sistemas Godot, y la aplicación web aún no cubre toda su funcionalidad.
 
-## Abrir el proyecto
-1. Instala Godot 4.
-2. Descarga o clona este repositorio.
-3. En Godot, pulsa **Importar** y selecciona `project.godot`.
-4. Ejecuta con F6/F5.
+## Ejecutar la versión web
+1. Instala Node.js 22 o superior y Python 3.
+2. Clona el repositorio y ejecuta `npm ci`.
+3. Ejecuta `npm run dev` y abre la URL local de Vite.
+4. Usa `npm test`, `npm run validate:resources`, `npm run typecheck` y `npm run build` para validar.
+
+La demo web ofrece menú, combate local básico, mejoras, edificios, inventario, economía y progresión de campaña guardada en `localStorage`. Las misiones posteriores a la primera aún no son escenarios jugables. La demo no sustituye todavía a todos los sistemas del proyecto Godot.
 
 ## Sistemas y contenido preparados
 - Escena 3D inicial con movimiento, cámara y recolección básica.
@@ -38,10 +40,9 @@ Juego 3D de exploración, supervivencia, recolección, fabricación, construcci�
 - Consulta `data/platform/google_play_release.json` para el estado de preparación. Los valores marcados como provisionales no están listos para publicación.
 
 ## Plataformas objetivo
-- PC: teclado y mando.
-- Android y tabletas: controles táctiles y orientación horizontal.
-- Navegadores: objetivo Web mediante exportación Godot.
-- La compatibilidad real de cada exportación sigue pendiente de pruebas en dispositivos y navegadores.
+- Navegadores de escritorio y móviles: prototipo Vite/Three.js/Phaser.
+- Android: objetivo futuro mediante Capacitor; no hay proyecto Android ni APK verificable en este momento.
+- La compatibilidad, rendimiento, persistencia y controles deben comprobarse en navegadores y dispositivos reales antes de declarar una plataforma lista.
 
 ## Controles principales
 - **WASD / flechas / stick izquierdo:** moverse.
@@ -67,10 +68,11 @@ Juego 3D de exploración, supervivencia, recolección, fabricación, construcci�
 - Pruebas automáticas añadidas para este loop; revisar GitHub Actions antes de asumir que la última revisión está aprobada.
 
 ## Estructura
-- `assets/`: modelos, texturas, audio e interfaz.
-- `scenes/`: escenas Godot.
-- `scripts/`: lógica modular.
-- `data/`: contenido configurable.
+- `src/`: aplicación TypeScript, renderizado 3D, interfaz y sistemas de la demo web.
+- `public/assets/`: ilustraciones SVG usadas por la interfaz web.
+- `assets/`: espacios de recursos y documentación; aún no contiene modelos, texturas ni audio de producción.
+- `scenes/` y `scripts/`: escenas y sistemas Godot conservados durante la migración.
+- `data/`: contenido configurable compartido; algunos archivos `.tres` siguen siendo específicos de Godot.
 - `backend/supabase/migrations/`: esquemas SQL iniciales; deben revisarse y aplicarse manualmente en un proyecto propio.
 - `docs/`: diseño, investigación, publicación y estado.
 - `web/`: página informativa; no es todavía una exportación jugable del juego.
@@ -85,10 +87,10 @@ Las credenciales privadas y claves de servicio nunca deben guardarse en el clien
 Consulta docs/DEVELOPMENT_PROCESS.md para el pipeline, gates de QA, pruebas mínimas, cadencia de revisión y criterios de lanzamiento.
 
 ## Validación automática
-Se añadió `.github/workflows/godot-validation.yml` para que GitHub Actions intente importar el proyecto y ejecutar brevemente la escena con Godot 4.3 en cada cambio. El estado real de la ejecución debe comprobarse en Actions.
+El workflow web instala desde el lockfile, comprueba dependencias, ejecuta TypeScript, pruebas de sistemas, validación de JSON/SVG y build Vite. El workflow Godot se conserva mientras existan sus sistemas y pruebas. Comprueba los resultados reales de GitHub Actions; una compilación web correcta no demuestra paridad funcional ni preparación Android.
 
 ## Estado real
-El combate de campo añadido es un vertical slice provisional integrado a la escena principal; usa geometría básica. No se verificó aquí su ejecución en Godot ni se probaron exportaciones en dispositivos. Modelos, rig y animaciones finales, biomas completos, IA avanzada, multijugador y exportación Android/Web requieren trabajo y validación adicional.
+El combate web es un prototipo local con geometría básica. Three.js dibuja el mundo y Phaser proporciona la escena, entrada y HUD; no hay dos motores simulando el mismo mundo. No se verificó paridad con los sistemas Godot, integración Android, consumo de memoria en móvil ni exportación instalable. Modelos y animaciones finales, más escenarios, IA avanzada, multijugador, Capacitor y pruebas en dispositivos requieren trabajo adicional.
 
 ## Publicación
 Google Play requiere una cuenta de desarrollador y revisión de la aplicación. El creador menor de 18 años necesita que un padre, madre o tutor adulto gestione la cuenta y los acuerdos. La publicación y el cumplimiento de políticas deben verificarse antes de distribuir el juego.
@@ -108,17 +110,8 @@ Documentación:
 - `docs/INVESTIGACION_DISENO_JUEGOS_Y_ARQUITECTURA_2026-11-24.md` — investigación de referencias de diseño, diagnóstico de la versión web, arquitectura objetivo y prioridades P0–P2.
 - `docs/RESEARCH_WEEKLY_2026-11-27.md` — informe semanal con nuevas referencias, comparación de sistemas, prioridades, dependencias, criterios de aceptación y cambios de clima/guardado.
 
-## Exportar e instalar
+## Android
 
-- Android APK: `scripts/build_android.ps1`
-- Android/Web/Windows/Linux: `scripts/build_all.ps1`
-- Instalar APK en un Android conectado por ADB: `scripts/install_android.ps1`
+No hay todavía integración de Capacitor ni un artefacto Android. Consulta `docs/ANDROID_BUILD.md` y `docs/PLATFORM_TARGETS.md` para el estado y los criterios pendientes. Los scripts PowerShell actuales son del pipeline Godot heredado y no generan una app Capacitor.
 
-Lee `docs/ANDROID_BUILD.md`, `docs/PLATFORM_TARGETS.md` y `docs/QA_TEST_MATRIX.md` antes de exportar. Las exportaciones requieren plantillas y SDK locales.
-
-## Preparar Windows sin tener Godot instalado
-
-- [Guía de primeros pasos](docs/PRIMEROS_PASOS_SIN_GODOT.md)
-- [Script de preparación automática para Windows](tools/preparar_proyecto_windows.ps1)
-
-El script descarga el proyecto en Documentos sin sobrescribir una carpeta existente. Godot debe descargarse desde el sitio oficial; el script no instala software ni requiere permisos de administrador.
+La migración se rastrea en `docs/ROADMAP.md`, `docs/CONTENT_STATUS.md`, `docs/QA_TEST_MATRIX.md`, `docs/PLATFORM_TARGETS.md` y `docs/ARCHITECTURE.md`. No se retirarán archivos Godot hasta demostrar y probar los reemplazos web y preservar los recursos compartidos.

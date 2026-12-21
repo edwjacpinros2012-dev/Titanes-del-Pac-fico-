@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;900&family=Rajdhani:wght@400;600;700&');
 :root{--cyan:#60e8ff;--amber:#ffb36d;--steel:#214357;--bg:#050d15;--panel:#0a1a27}
 *{box-sizing:border-box}
 html,body,#game-root{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);font-family:Rajdhani,sans-serif}
