@@ -151,25 +151,33 @@ class PlatformController {
 
   private bindVirtualKeyboardInset() {
     if (typeof window === 'undefined') return;
+    const initialHeight = window.innerHeight;
+    const isEditableFocused = () => {
+      const active = document.activeElement as HTMLElement | null;
+      if (!active) return false;
+      const tag = active.tagName;
+      return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || active.isContentEditable;
+    };
     const applyOffset = () => {
       const vv = window.visualViewport;
-      if (!vv) {
-        document.documentElement.style.setProperty('--kb-offset', '0px');
-        return;
-      }
-      const rawInset = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
-      const inset = rawInset > 90 ? Math.round(rawInset) : 0;
+      const rawInset = vv
+        ? Math.max(0, window.innerHeight - vv.height - vv.offsetTop)
+        : Math.max(0, initialHeight - window.innerHeight);
+      const inset = rawInset > 90 && isEditableFocused() ? Math.round(rawInset) : 0;
       document.documentElement.style.setProperty('--kb-offset', `${inset}px`);
+      document.body.classList.toggle('kb-open', inset > 0);
     };
     if (window.visualViewport) {
       window.visualViewport.addEventListener('resize', applyOffset);
       window.visualViewport.addEventListener('scroll', applyOffset);
     }
+    window.addEventListener('resize', applyOffset);
+    window.addEventListener('orientationchange', () => window.setTimeout(applyOffset, 250));
     window.addEventListener('focusin', (ev) => {
       const target = ev.target as HTMLElement | null;
       if (!target) return;
       const tag = target.tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target.isContentEditable) {
         window.setTimeout(() => {
           try {
             target.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -181,8 +189,9 @@ class PlatformController {
       }
     });
     window.addEventListener('focusout', () => {
-      window.setTimeout(applyOffset, 150);
+      window.setTimeout(applyOffset, 180);
     });
+    applyOffset();
   }
 
   public getState(): PwaInstallState {
