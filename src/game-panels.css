@@ -472,3 +472,52 @@ body.build-mode .th-interact-pill{display:none!important}
   .th-pause-actions{grid-template-columns:1fr}
 }
 
+
+
+/* Input reliability: touch controls never steal text entry or browser gestures. */
+.th-action-bar button,
+.th-cam-bar button,
+.th-hh-bottom button,
+#th-guard,
+#th-chat-drawer button,
+#titan-panels button,
+#titan-panels select {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.th-joy-wrap { touch-action: none; }
+.th-joy-wrap.active .th-joy-base {
+  border-color: #ffe36a;
+  box-shadow: 0 0 26px rgba(242,183,5,.32), inset 0 0 18px rgba(0,0,0,.5);
+}
+#th-guard.active { border-color: #4ef2aa; color: #b8ffe0; }
+
+/* Keep the focused input and chat composer clear of Android/iOS virtual keyboards. */
+body.kb-open .th-joy-wrap,
+body.kb-open .th-action-bar,
+body.kb-open .th-build-bar,
+body.kb-open .th-build-inspector,
+body.kb-open .th-paperdoll,
+body.kb-open .th-hh-bottom,
+body.kb-open #titan-panels .tp-nav {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+body.kb-open .th-chat-drawer {
+  bottom: max(8px, calc(8px + var(--kb-offset, 0px))) !important;
+  max-height: calc(100dvh - var(--kb-offset, 0px) - 16px) !important;
+}
+body.kb-open .th-chat-form {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  padding-bottom: max(8px, env(safe-area-inset-bottom));
+  background: #071016;
+}
+body.kb-open .th-chat-form input,
+body.kb-open #titan-panels input,
+body.kb-open #titan-panels textarea,
+body.kb-open #titan-panels select {
+  font-size: 16px !important;
+}
