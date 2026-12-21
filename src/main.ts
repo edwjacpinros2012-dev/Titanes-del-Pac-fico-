@@ -2107,23 +2107,28 @@ class TitanesScene extends Phaser.Scene {
 
     const guardBtn = hud.querySelector('#th-guard') as HTMLElement | null;
     if (guardBtn) {
-      const startGuard = (ev: Event) => {
+      let guardPointerId: number | null = null;
+      const startGuard = (ev: PointerEvent) => {
+        if (guardPointerId !== null || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
         ev.preventDefault();
+        guardPointerId = ev.pointerId;
+        try { guardBtn.setPointerCapture(ev.pointerId); } catch { /* capture may be unavailable */ }
         if (!this.guarding) this.guardWindowTimer = 0.42;
         this.guarding = true;
         guardBtn.classList.add('active');
       };
-      const endGuard = () => {
+      const endGuard = (ev?: PointerEvent) => {
+        if (ev && guardPointerId !== ev.pointerId) return;
+        guardPointerId = null;
         this.guarding = false;
         guardBtn.classList.remove('active');
       };
       guardBtn.addEventListener('pointerdown', startGuard);
       guardBtn.addEventListener('pointerup', endGuard);
       guardBtn.addEventListener('pointercancel', endGuard);
-      guardBtn.addEventListener('pointerleave', endGuard);
-      guardBtn.addEventListener('touchstart', startGuard, { passive: false });
-      guardBtn.addEventListener('touchend', endGuard);
-      guardBtn.addEventListener('touchcancel', endGuard);
+      guardBtn.addEventListener('lostpointercapture', endGuard);
+      window.addEventListener('blur', () => endGuard());
+      document.addEventListener('visibilitychange', () => { if (document.hidden) endGuard(); });
     }
 
     // 360-degree Virtual Analog Joystick (pointerId isolated for simultaneous touch camera orbit)
@@ -2153,15 +2158,19 @@ class TitanesScene extends Phaser.Scene {
           this.touchMoveZ = Math.sin(angle) * norm;
         }
       };
-      const resetStick = () => {
+      const resetStick = (ev?: PointerEvent) => {
+        if (ev && activeJoyPtr !== ev.pointerId) return;
         activeJoyPtr = null;
         this.touchMoveX = 0;
         this.touchMoveZ = 0;
         joyKnob.style.transform = 'translate(0px, 0px)';
+        joyWrap.classList.remove('active');
       };
       const onPtrDown = (ev: PointerEvent) => {
         if (activeJoyPtr !== null) return;
         activeJoyPtr = ev.pointerId;
+        ev.preventDefault();
+        joyWrap.classList.add('active');
         try {
           joyWrap.setPointerCapture(ev.pointerId);
         } catch {
@@ -2173,20 +2182,24 @@ class TitanesScene extends Phaser.Scene {
         if (activeJoyPtr !== ev.pointerId) return;
         updateStick(ev.clientX, ev.clientY);
       };
-      const onPtrUp = (ev: PointerEvent) => {
-        if (activeJoyPtr !== ev.pointerId) return;
-        resetStick();
-      };
-      joyWrap.addEventListener('pointerdown', onPtrDown);
-      window.addEventListener('pointermove', onPtrMove);
+      const onPtrUp = (ev: PointerEvent) => resetStick(ev);
+      const onLostCapture = (ev: PointerEvent) => resetStick(ev);
+      const onWindowBlur = () => resetStick();
+      joyWrap.addEventListener('pointerdown', onPtrDown, { passive: false });
+      joyWrap.addEventListener('lostpointercapture', onLostCapture);
+      window.addEventListener('pointermove', onPtrMove, { passive: false });
       window.addEventListener('pointerup', onPtrUp);
       window.addEventListener('pointercancel', onPtrUp);
+      window.addEventListener('blur', onWindowBlur);
       this.joyCleanup?.();
       this.joyCleanup = () => {
         joyWrap.removeEventListener('pointerdown', onPtrDown);
+        joyWrap.removeEventListener('lostpointercapture', onLostCapture);
         window.removeEventListener('pointermove', onPtrMove);
         window.removeEventListener('pointerup', onPtrUp);
         window.removeEventListener('pointercancel', onPtrUp);
+        window.removeEventListener('blur', onWindowBlur);
+        resetStick();
       };
     }
 
